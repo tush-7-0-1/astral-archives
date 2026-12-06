@@ -5,6 +5,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
 interface MediaItem {
   id: string;
   data: {
+    id: string;
     title: string;
     category: string;
     type: string;
@@ -50,31 +51,63 @@ try {
           .filter((item: MediaItem) => item.data.canonStatus === 'confirmed')
           .map((item: MediaItem) => {
             const isYouTube = item.data.type === 'youtube';
-            const isSpotify = item.data.type === 'spotify';
+            const videoId = isYouTube ? item.data.id : null;
+            const thumbnailSrc = item.data.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null);
 
             return (
               <div class="slate-card rounded-xl p-4 hover:shadow-2xl hover:border-gold/50 transition-all duration-300 media-card" data-category={item.data.category}>
                 <div class="relative mb-3">
-                  {item.data.thumbnail ? (
-                    <img
-                      src={item.data.thumbnail}
-                      alt={item.data.title}
-                      class="w-full aspect-video rounded-lg object-cover"
-                    />
+                  {isYouTube && videoId ? (
+                    <div class="video-slot" data-video-id={videoId}>
+                      <button
+                        type="button"
+                        class="video-thumb group relative block w-full aspect-video rounded-lg overflow-hidden bg-slate-900 cursor-pointer"
+                        aria-label={`Play video: ${item.data.title}`}
+                      >
+                        {thumbnailSrc && (
+                          <img
+                            src={thumbnailSrc}
+                            alt={item.data.title}
+                            loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        )}
+                        <span class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                          <span class="w-14 h-14 rounded-full bg-black/80 border border-gold/60 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                            <svg class="w-6 h-6 text-gold ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </span>
+                        </span>
+                      </button>
+                      <template class="video-iframe-template">
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+                          title={item.data.title}
+                          class="w-full aspect-video rounded-lg"
+                          frameborder="0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerpolicy="strict-origin-when-cross-origin"
+                          allowfullscreen
+                        ></iframe>
+                      </template>
+                    </div>
                   ) : (
-                    <div class="w-full aspect-video rounded-lg bg-slate-800/60 flex items-center justify-center">
-                      <div class="typographic-plate">
-                        <div class="catalog-id">{item.id}</div>
-                        <div class="character-name">{item.data.title}</div>
+                    item.data.thumbnail ? (
+                      <img
+                        src={item.data.thumbnail}
+                        alt={item.data.title}
+                        loading="lazy"
+                        class="w-full aspect-video rounded-lg object-cover"
+                      />
+                    ) : (
+                      <div class="w-full aspect-video rounded-lg bg-slate-800/60 flex items-center justify-center">
+                        <div class="typographic-plate">
+                          <div class="catalog-id">{item.id}</div>
+                          <div class="character-name">{item.data.title}</div>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                  {isYouTube && (
-                    <div class="absolute bottom-2 right-2 bg-black/80 rounded-full p-1">
-                      <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M10 6v6l6-6z" />
-                      </svg>
-                    </div>
+                    )
                   )}
                 </div>
                 <h3 class="text-lg font-serif font-bold text-white mb-2 line-clamp-2">
@@ -103,7 +136,7 @@ try {
                   rel="noopener noreferrer"
                   class="block mt-3 text-xs text-gold hover:underline text-center"
                 >
-                  View →
+                  View on YouTube →
                 </a>
               </div>
             );
@@ -112,3 +145,18 @@ try {
     )}
   </section>
 </MainLayout>
+
+<script>
+  function initVideoSlots() {
+    document.querySelectorAll<HTMLElement>('.video-slot').forEach((slot) => {
+      const thumb = slot.querySelector<HTMLButtonElement>('.video-thumb');
+      const template = slot.querySelector<HTMLTemplateElement>('.video-iframe-template');
+      if (!thumb || !template) return;
+      thumb.addEventListener('click', () => {
+        const iframeNode = template.content.cloneNode(true);
+        slot.replaceChildren(iframeNode);
+      }, { once: true });
+    });
+  }
+  initVideoSlots();
+</script>

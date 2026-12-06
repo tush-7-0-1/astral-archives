@@ -85,6 +85,7 @@ const media = defineCollection({
     date: z.string().optional(),
     duration: z.string().optional(),
     canonStatus: z.enum(['confirmed', 'unreleased', 'theory']).default('confirmed'),
+    characters: z.array(z.string()).optional(),
   })
 });
 

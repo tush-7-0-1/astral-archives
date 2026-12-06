@@ -28,6 +28,13 @@ const relatedCharacters = allCharacters.filter(c =>
 // Get related Aeons
 const aeons = await getCollection('aeons');
 const relatedAeons = aeons.filter(a => a.data.canonStatus === 'confirmed');
+
+// Get related media (media entry ids matching this character's slug)
+const allMedia = await getCollection('media');
+const relatedMedia = allMedia.filter(
+  (m: CollectionEntry<'media'>) => m.data.canonStatus === 'confirmed' &&
+   m.data.characters?.includes(character.id)
+);
 ---
 
 <MainLayout title={content.name}>
@@ -50,7 +57,7 @@ const relatedAeons = aeons.filter(a => a.data.canonStatus === 'confirmed');
             <img src={`/images/characters/${character.id}.png`} alt={character.data.name} class="w-full h-full object-cover object-top" />
           ) : (
             <div class="typographic-plate p-6">
-              <div class="text-gold text-4xl font-bold mb-2">{'★'.repeat(Math.max(0, Number(content.rarity) || 0)))}</div>
+              <div class="text-gold text-4xl font-bold mb-2">{'★'.repeat(Math.max(0, Number(content.rarity) || 0))}</div>
               <div class="character-name text-sm">{character.id}</div>
             </div>
           )}
@@ -100,6 +107,81 @@ const relatedAeons = aeons.filter(a => a.data.canonStatus === 'confirmed');
           </div>
         </div>
 
+        <!-- Related Media -->
+        {relatedMedia.length > 0 && (
+          <div class="mt-8 mb-3">
+            <h2 class="text-2xl font-bold text-white mb-4">Media</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {relatedMedia.map((mediaItem: CollectionEntry<'media'>) => {
+                const videoId = mediaItem.data.type === 'youtube' ? mediaItem.data.id : null;
+                const thumbnailSrc = mediaItem.data.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null);
+
+                return (
+                  <div class="slate-card p-4 rounded-lg">
+                    <div class="video-slot mb-3" data-video-id={videoId ?? undefined}>
+                      {videoId ? (
+                        <>
+                          <button
+                            type="button"
+                            class="video-thumb group relative block w-full aspect-video rounded-lg overflow-hidden bg-slate-900 cursor-pointer"
+                            aria-label={`Play video: ${mediaItem.data.title}`}
+                          >
+                            {thumbnailSrc && (
+                              <img
+                                src={thumbnailSrc}
+                                alt={mediaItem.data.title}
+                                loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                            )}
+                            <span class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                              <span class="w-12 h-12 rounded-full bg-black/80 border border-gold/60 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                                <svg class="w-5 h-5 text-gold ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                                  <path d="M8 5v14l11-7z" />
+                                </svg>
+                              </span>
+                            </span>
+                          </button>
+                          <template class="video-iframe-template">
+                            <iframe
+                              src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+                              title={mediaItem.data.title}
+                              class="w-full aspect-video rounded-lg"
+                              frameborder="0"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                              referrerpolicy="strict-origin-when-cross-origin"
+                              allowfullscreen
+                            ></iframe>
+                          </template>
+                        </>
+                      ) : (
+                        thumbnailSrc && (
+                          <img
+                            src={thumbnailSrc}
+                            alt={mediaItem.data.title}
+                            loading="lazy"
+                            class="w-full aspect-video rounded-lg object-cover"
+                          />
+                        )
+                      )}
+                    </div>
+                    <h3 class="font-serif font-bold text-white text-base mb-1">{mediaItem.data.title}</h3>
+                    <p class="text-xs text-amber-400 mb-2 font-semibold">{mediaItem.data.category}</p>
+                    <a
+                      href={mediaItem.data.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs text-gold hover:underline"
+                    >
+                      Watch →
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <!-- Related Characters -->
         {relatedCharacters.length > 0 && (
           <div class="mt-8 mb-3">
@@ -120,3 +202,15 @@ const relatedAeons = aeons.filter(a => a.data.canonStatus === 'confirmed');
     </div>
   </section>
 </MainLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.video-slot').forEach((slot) => {
+    const thumb = slot.querySelector<HTMLButtonElement>('.video-thumb');
+    const template = slot.querySelector<HTMLTemplateElement>('.video-iframe-template');
+    if (!thumb || !template) return;
+    thumb.addEventListener('click', () => {
+      const iframeNode = template.content.cloneNode(true);
+      slot.replaceChildren(iframeNode);
+    }, { once: true });
+  });
+</script>
