@@ -22,57 +22,57 @@ import '../styles/global.css';
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 </head>
-<body class="antialiased bg-bg-primary text-text-main">
-  <!-- Navbar -->
-  <header class="fixed top-0 z-50 w-full py-4 px-6 lg:px-12 bg-black/80 backdrop-blur-sm border-b border-solid border-slate-800/60 bg-slate-950 border-b border-slate-800">
-    <nav class="max-w-7xl mx-auto flex justify-between items-center">
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-3 text-white hover:text-gold transition-colors">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg border border-gold/30">
-          <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none" />
-            <path d="M12 2C14 4.8 17.7 8.5 20 12C18.3 17.5 15.7 21.3 12 22C8.3 21.3 5.7 17.5 4 12C6.3 8.5 10 4.8 12 2Z" stroke="currentColor" stroke-width="1.5" fill="none" />
-          </svg>
-        </div>
-        <span class="hidden sm:block text-2xl font-bold">
-          <span class="text-gold">Astral</span> Archives
-        </span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8 text-sm">
-        <a href="/" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Home</a>
-        <a href="/characters" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Characters</a>
-        <a href="/aeons" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Aeons</a>
-        <a href="/worlds" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Worlds</a>
-        <a href="/factions" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Factions</a>
-        <a href="/timeline" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Timeline</a>
-        <a href="/media" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Media</a>
+<body class="antialiased bg-obsidian text-ink min-h-screen">
+  <!-- Astral Express Data Bank Navigation -->
+  <header class="fixed top-0 z-50 w-full">
+    <nav class="flex items-center px-6 lg:px-12 py-3 border-b-hairline border-color-hairline bg-obsidian">
+      <!-- Catalog Tag -->
+      <div class="text-xs text-color-brass font-mono text-mono mr-6">
+        ARC // DATA BANK
       </div>
 
-      <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-white hover:text-gold transition-colors">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
+      <!-- Nav Links -->
+      <div class="flex items-center space-x-6 text-sm text-ink">
+        <a href="/" class="hover:text-color-brass transition-colors">Home</a>
+        <a href="/characters" class="hover:text-color-brass transition-colors">Characters</a>
+        <a href="/aeons" class="hover:text-color-brass transition-colors">Aeons</a>
+        <a href="/worlds" class="hover:text-color-brass transition-colors">Worlds</a>
+        <a href="/factions" class="hover:text-color-brass transition-colors">Factions</a>
+        <a href="/timeline" class="hover:text-color-brass transition-colors">Timeline</a>
+        <a href="/media" class="hover:text-color-brass transition-colors">Media</a>
+      </div>
+
+      <!-- Hairline Separator -->
+      <div class="w-px h-6 bg-color-hairline mx-6"></div>
+
+      <!-- Search Trigger -->
+      <button id="search-trigger" class="text-xs text-color-muted hover:text-ink transition-colors font-mono text-mono" type="button">
+        [Ctrl K] Search
       </button>
     </nav>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-slate-800/60">
-      <div class="flex flex-col space-y-2 px-6">
-        <a href="/" class="text-slate-300 hover:text-gold transition-colors py-2">Home</a>
-        <a href="/characters" class="text-slate-300 hover:text-gold transition-colors py-2">Characters</a>
-        <a href="/aeons" class="text-slate-300 hover:text-gold transition-colors py-2">Aeons</a>
-        <a href="/worlds" class="text-slate-300 hover:text-gold transition-colors py-2">Worlds</a>
-        <a href="/factions" class="text-slate-300 hover:text-gold transition-colors py-2">Factions</a>
-        <a href="/timeline" class="text-slate-300 hover:text-gold transition-colors py-2">Timeline</a>
-        <a href="/media" class="text-slate-300 hover:text-gold transition-colors py-2">Media</a>
-      </div>
-    </div>
   </header>
+
+  <!-- Command Palette -->
+  <dialog id="search-palette" class="search-palette">
+    <div class="search-dialog">
+      <div class="search-input-wrapper">
+        <span class="text-xs text-color-muted font-mono mr-3">Ctrl+K</span>
+        <input
+          id="search-input"
+          class="search-input"
+          type="text"
+          placeholder="Search the Data Bank..."
+          autocomplete="off"
+          aria-label="Search"
+        />
+        <span class="text-xs text-color-muted font-mono ml-auto" id="search-count">0</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </dialog>
 
   <!-- Main Content -->
   <main class="pt-20">
@@ -80,22 +80,22 @@ import '../styles/global.css';
   </main>
 
   <!-- Footer -->
-  <footer class="bg-black/30 border-t border-solid border-slate-800/60 py-12 mt-24">
+  <footer class="bg-black/30 border-t-hairline border-color-hairline py-12 mt-24">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Logo & Description -->
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-8 h-8 rounded-lg flex items-center justify-center shadow-lg border border-gold-30">
-              <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+            <div class="w-8 h-8 flex items-center justify-center">
+              <svg class="w-5 h-5 text-color-brass" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none" />
               </svg>
             </div>
-            <span class="text-xl font-bold">
-              <span class="text-gold">Astral</span> Archives
+            <span class="text-lg font-bold text-ink">
+              <span class="text-color-brass">Astral</span> Archives
             </span>
           </div>
-          <p class="text-slate-400 text-sm">
+          <p class="text-color-muted text-sm">
             An interstellar encyclopedia exploring the cosmos of Honkai: Star Rail.
             This is a fan project, not affiliated with HoYoverse or miHoYo.
           </p>
@@ -103,43 +103,190 @@ import '../styles/global.css';
 
         <!-- Quick Links -->
         <div>
-          <h3 class="font-bold text-white mb-4">Explore</h3>
+          <h3 class="font-bold text-ink mb-4 text-sm text-mono">Explore</h3>
           <ul class="space-y-3 text-sm">
-            <li><a href="/characters" class="text-slate-400 hover:text-gold transition-colors">Characters</a></li>
-            <li><a href="/aeons" class="text-slate-400 hover:text-gold transition-colors">Aeons</a></li>
-            <li><a href="/worlds" class="text-slate-400 hover:text-gold transition-colors">Worlds</a></li>
-            <li><a href="/factions" class="text-slate-400 hover:text-gold transition-colors">Factions</a></li>
-            <li><a href="/timeline" class="text-slate-400 hover:text-gold transition-colors">Timeline</a></li>
-            <li><a href="/media" class="text-slate-400 hover:text-gold transition-colors">Media Archive</a></li>
-            <li><a href="/relationships" class="text-slate-400 hover:text-gold transition-colors">Relationship Explorer</a></li>
+            <li><a href="/characters" class="text-color-muted hover:text-ink transition-colors">Characters</a></li>
+            <li><a href="/aeons" class="text-color-muted hover:text-ink transition-colors">Aeons</a></li>
+            <li><a href="/worlds" class="text-color-muted hover:text-ink transition-colors">Worlds</a></li>
+            <li><a href="/factions" class="text-color-muted hover:text-ink transition-colors">Factions</a></li>
+            <li><a href="/timeline" class="text-color-muted hover:text-ink transition-colors">Timeline</a></li>
+            <li><a href="/media" class="text-color-muted hover:text-ink transition-colors">Media Archive</a></li>
+            <li><a href="/relationships" class="text-color-muted hover:text-ink transition-colors">Relationship Explorer</a></li>
           </ul>
         </div>
 
         <!-- Sources -->
         <div>
-          <h3 class="font-bold text-white mb-4">Sources</h3>
+          <h3 class="font-bold text-ink mb-4 text-sm text-mono">Sources</h3>
           <ul class="space-y-3 text-sm">
-            <li><a href="https://starrail.hoyoverse.com" class="text-slate-400 hover:text-gold transition-colors" target="_blank">Official Website</a></li>
+            <li><a href="https://starrail.hoyoverse.com" class="text-color-muted hover:text-ink transition-colors" target="_blank">Official Website</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="mt-12 pt-8 border-t border-slate-800/60 text-center text-xs text-slate-500">
+      <div class="mt-12 pt-8 border-t-hairline border-color-hairline text-center text-xs text-color-muted">
         <p>&copy; 2024 Astral Archives. Fan project. All game content is property of HoYoverse.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Menu Script -->
+  <!-- Command Palette Script -->
   <script>
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
+    const searchPalette = document.getElementById('search-palette');
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+    const searchCount = document.getElementById('search-count');
+    const searchTrigger = document.getElementById('search-trigger');
 
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+    let searchData = [];
+    let isOpen = false;
+    let activeIndex = -1;
+
+    // Open search palette
+    function openSearchPalette() {
+      if (isOpen) return;
+      isOpen = true;
+      searchPalette?.showModal();
+      loadSearchData();
+    }
+
+    // Close search palette
+    function closeSearchPalette() {
+      if (!isOpen) return;
+      isOpen = false;
+      searchInput.value = '';
+      searchResults.innerHTML = '';
+      searchCount.textContent = '0 results';
+      searchPalette?.close();
+    }
+
+    // Load search index data
+    async function loadSearchData() {
+      if (searchData.length > 0) return;
+      try {
+        const response = await fetch('/search-index.json');
+        searchData = await response.json();
+        filterResults(searchInput.value);
+      } catch (e) {
+        console.error('Failed to load search index:', e);
+      }
+    }
+
+    // Filter and display results
+    function filterResults(query) {
+      if (!query.trim()) {
+        searchResults.innerHTML = '';
+        searchCount.textContent = '0 results';
+        return;
+      }
+
+      const filtered = searchData.filter(item =>
+        (item.title ?? '').toLowerCase().includes(query.toLowerCase()) ||
+        (item.subtitle ?? '').toLowerCase().includes(query.toLowerCase()) ||
+        (item.type ?? '').toLowerCase().includes(query.toLowerCase())
+      );
+
+      if (filtered.length === 0) {
+        searchResults.innerHTML = '<div class="empty-state">No results found</div>';
+        searchCount.textContent = '0 results';
+        return;
+      }
+
+      let html = '';
+      filtered.forEach((item, index) => {
+        const activeClass = index === activeIndex ? 'active' : '';
+        html += `
+          <div class="search-result-item ${activeClass}" data-index="${index}" data-url="${item.url}">
+            <div class="flex-1">
+              <h4 class="search-result-title">${item.title}</h4>
+              <p class="search-result-subtitle">${item.subtitle}</p>
+            </div>
+            <span class="search-result-type">${item.type}</span>
+          </div>
+        `;
+      });
+      searchResults.innerHTML = html;
+      searchCount.textContent = filtered.length + ' result' + (filtered.length !== 1 ? 's' : '');
+
+      // Add click handlers
+      searchResults.querySelectorAll('.search-result-item').forEach((el, idx) => {
+        el.addEventListener('click', () => {
+          window.location.href = el.dataset.url;
+        });
+        el.addEventListener('mouseenter', () => {
+          activeIndex = idx;
+          updateActiveStyles();
+        });
       });
     }
+
+    // Update active item styles
+    function updateActiveStyles() {
+      const items = searchResults.querySelectorAll('.search-result-item');
+      items.forEach((el, idx) => {
+        el.classList.toggle('active', idx === activeIndex);
+      });
+      if (items[activeIndex]) {
+        items[activeIndex].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    // Handle keyboard navigation
+    function handleKeyDown(e) {
+      if (!isOpen) return;
+
+      const items = searchResults.querySelectorAll('.search-result-item');
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (items.length > 0) {
+          activeIndex = (activeIndex + 1) % items.length;
+          updateActiveStyles();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (items.length > 0) {
+          activeIndex = activeIndex <= 0 ? items.length - 1 : activeIndex - 1;
+          updateActiveStyles();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (items.length > 0 && activeIndex >= 0) {
+          window.location.href = items[activeIndex].dataset.url;
+        }
+      } else if (e.key === 'Escape') {
+        closeSearchPalette();
+      }
+    }
+
+    // Event listeners
+    searchTrigger?.addEventListener('click', openSearchPalette);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        openSearchPalette();
+        setTimeout(() => searchInput.focus(), 50);
+      }
+    });
+
+    searchInput?.addEventListener('keydown', handleKeyDown);
+    searchInput?.addEventListener('input', (e) => {
+      activeIndex = -1;
+      filterResults(e.target.value);
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        closeSearchPalette();
+      }
+    });
+
+    // Close on backdrop click
+    searchPalette?.addEventListener('cancel', (e) => {
+      closeSearchPalette();
+    });
   </script>
 </body>
 </html>
