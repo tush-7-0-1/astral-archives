@@ -50,7 +50,7 @@ const relatedAeons = aeons.filter(a => a.data.canonStatus === 'confirmed');
             <img src={`/images/characters/${character.id}.png`} alt={character.data.name} class="w-full h-full object-cover object-top" />
           ) : (
             <div class="typographic-plate p-6">
-              <div class="text-gold text-4xl font-bold mb-2">★{'★'.repeat(content.rarity - 5)}</div>
+              <div class="text-gold text-4xl font-bold mb-2">{'★'.repeat(Math.max(0, Number(content.rarity) || 0)))}</div>
               <div class="character-name text-sm">{character.id}</div>
             </div>
           )}
@@ -68,7 +68,7 @@ const relatedAeons = aeons.filter(a => a.data.canonStatus === 'confirmed');
           </div>
           <div class="ledger-item mb-2">
             <span class="ledger-label">Rarity</span>
-            <span class="ledger-value">{'★'.repeat(content.rarity)}</span>
+            <span class="ledger-value">{'★'.repeat(Math.max(0, Number(content.rarity) || 0))}</span>
           </div>
           <div class="ledger-item">
             <span class="ledger-label">Faction</span>

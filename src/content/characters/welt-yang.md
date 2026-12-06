@@ -10,12 +10,11 @@ rarity: 5
 introduction: The former Sovereign of Anti-Entropy who saved Earth countless times from Honkai disaster. Now a seasoned passenger and mentor aboard the Astral Express.
 canonStatus: confirmed
 spoilerLevel: Moderate
-image: '/characters/welt-yang.svg'
 ---
 
 ## Background
 
-Welt Yang was the Sovereign of Anti-Entropy, a scientific organization dedicated to combating Honkai threats on Earth. Possessing a powerful Void Archives body—later revealed to be the Honkai itself—he operated at the pinnacle of anti-Honkai research and combat.
+Welt Yang was the Sovereign of Anti-Entropy, a scientific organization dedicated to combating Honkai threats on Earth. Possessing a powerful Void Archives bodyâ€”later revealed to be the Honkai itselfâ€”he operated at the pinnacle of anti-Honkai research and combat.
 
 ## Key Events
 

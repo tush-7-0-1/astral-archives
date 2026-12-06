@@ -10,7 +10,6 @@ rarity: 4
 introduction: A lively young girl who was rescued from a drifting eternal ice block in space. Suffering from amnesia, she named herself after the date of her rescue.
 canonStatus: confirmed
 spoilerLevel: None
-image: '/characters/march-7th.svg'
 ---
 
 ## Background

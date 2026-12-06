@@ -10,7 +10,6 @@ rarity: 5
 introduction: One of the leaders of the Stellaron Hunters, wanted across the cosmos. Calm, collected, and elegant, she pursues Elio's script with unwavering dedication.
 canonStatus: confirmed
 spoilerLevel: Moderate
-image: '/characters/kafka.svg'
 ---
 
 ## Background

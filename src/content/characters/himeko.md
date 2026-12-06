@@ -10,7 +10,6 @@ rarity: 5
 introduction: An adventurous scientist who as a child repaired a stranded Astral Express and decided to fix it up to journey into the cosmos.
 canonStatus: confirmed
 spoilerLevel: None
-image: '/characters/himeko.svg'
 ---
 
 ## Background

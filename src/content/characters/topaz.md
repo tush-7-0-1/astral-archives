@@ -10,7 +10,6 @@ rarity: 5
 introduction: A rising star in the IPC Strategic Investment Department accompanied by her warp trotter Numby. Expert in asset management and debt collection.
 canonStatus: confirmed
 spoilerLevel: None
-image: '/characters/topaz.svg'
 ---
 
 ## Background

@@ -10,7 +10,6 @@ rarity: 4
 introduction: A cold and reserved young man who acts as the archivist of the Astral Express. Wields the Cloud-Piercer spear and carries a heavy burden from his past.
 canonStatus: confirmed
 spoilerLevel: Heavy
-image: '/characters/dan-heng.svg'
 ---
 
 ## Background

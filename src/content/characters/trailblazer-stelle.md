@@ -10,7 +10,6 @@ rarity: 5
 introduction: Awakened aboard the Herta Space Station with a Stellaron embedded in their chest, Stelle joined the Astral Express crew to uncover the mysteries of the universe and the destiny written in the stars.
 canonStatus: confirmed
 spoilerLevel: None
-image: '/characters/trailblazer-stelle.svg'
 ---
 
 ## Background

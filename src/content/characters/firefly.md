@@ -10,7 +10,6 @@ rarity: 5
 introduction: A young girl clad in the strategic assault armor SAM. A soldier genetically engineered for war who seeks the meaning of life beyond combat.
 canonStatus: confirmed
 spoilerLevel: Heavy
-image: '/characters/firefly.svg'
 ---
 
 ## Background

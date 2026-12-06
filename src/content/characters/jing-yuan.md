@@ -10,7 +10,6 @@ rarity: 5
 introduction: One of the Seven Arbiter-Generals of the Xianzhou Alliance. Outwardly lazy and easygoing, but possesses unmatched tactical genius.
 canonStatus: confirmed
 spoilerLevel: Moderate
-image: '/characters/jing-yuan.svg'
 ---
 
 ## Background
