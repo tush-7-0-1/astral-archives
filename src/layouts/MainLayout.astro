@@ -1,0 +1,145 @@
+---
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} • Astral Archives` : "Astral Archives";
+const pageDescription = description || "An interstellar encyclopedia exploring the cosmos of Honkai: Star Rail";
+
+// Import Tailwind CSS
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <meta name="og:title" content={pageTitle} />
+  <meta name="og:description" content={pageDescription} />
+  <meta name="og:image" content="/og-image.png" />
+  <meta name="og:url" content="https://astral-archives.vercel.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="antialiased bg-bg-primary text-text-main">
+  <!-- Navbar -->
+  <header class="fixed top-0 z-50 w-full py-4 px-6 lg:px-12 bg-black/80 backdrop-blur-sm border-b border-solid border-slate-800/60 bg-slate-950 border-b border-slate-800">
+    <nav class="max-w-7xl mx-auto flex justify-between items-center">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 text-white hover:text-gold transition-colors">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg border border-gold/30">
+          <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none" />
+            <path d="M12 2C14 4.8 17.7 8.5 20 12C18.3 17.5 15.7 21.3 12 22C8.3 21.3 5.7 17.5 4 12C6.3 8.5 10 4.8 12 2Z" stroke="currentColor" stroke-width="1.5" fill="none" />
+          </svg>
+        </div>
+        <span class="hidden sm:block text-2xl font-bold">
+          <span class="text-gold">Astral</span> Archives
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-8 text-sm">
+        <a href="/" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Home</a>
+        <a href="/characters" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Characters</a>
+        <a href="/aeons" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Aeons</a>
+        <a href="/worlds" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Worlds</a>
+        <a href="/factions" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Factions</a>
+        <a href="/timeline" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Timeline</a>
+        <a href="/media" class="text-slate-300 hover:text-gold transition-colors pb-2 border-b-2 border-transparent hover:border-gold/50">Media</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white hover:text-gold transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-slate-800/60">
+      <div class="flex flex-col space-y-2 px-6">
+        <a href="/" class="text-slate-300 hover:text-gold transition-colors py-2">Home</a>
+        <a href="/characters" class="text-slate-300 hover:text-gold transition-colors py-2">Characters</a>
+        <a href="/aeons" class="text-slate-300 hover:text-gold transition-colors py-2">Aeons</a>
+        <a href="/worlds" class="text-slate-300 hover:text-gold transition-colors py-2">Worlds</a>
+        <a href="/factions" class="text-slate-300 hover:text-gold transition-colors py-2">Factions</a>
+        <a href="/timeline" class="text-slate-300 hover:text-gold transition-colors py-2">Timeline</a>
+        <a href="/media" class="text-slate-300 hover:text-gold transition-colors py-2">Media</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-20">
+    <slot />
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black/30 border-t border-solid border-slate-800/60 py-12 mt-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Logo & Description -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shadow-lg border border-gold-30">
+              <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none" />
+              </svg>
+            </div>
+            <span class="text-xl font-bold">
+              <span class="text-gold">Astral</span> Archives
+            </span>
+          </div>
+          <p class="text-slate-400 text-sm">
+            An interstellar encyclopedia exploring the cosmos of Honkai: Star Rail.
+            This is a fan project, not affiliated with HoYoverse or miHoYo.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="font-bold text-white mb-4">Explore</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="/characters" class="text-slate-400 hover:text-gold transition-colors">Characters</a></li>
+            <li><a href="/aeons" class="text-slate-400 hover:text-gold transition-colors">Aeons</a></li>
+            <li><a href="/worlds" class="text-slate-400 hover:text-gold transition-colors">Worlds</a></li>
+            <li><a href="/factions" class="text-slate-400 hover:text-gold transition-colors">Factions</a></li>
+            <li><a href="/timeline" class="text-slate-400 hover:text-gold transition-colors">Timeline</a></li>
+            <li><a href="/media" class="text-slate-400 hover:text-gold transition-colors">Media Archive</a></li>
+            <li><a href="/relationships" class="text-slate-400 hover:text-gold transition-colors">Relationship Explorer</a></li>
+          </ul>
+        </div>
+
+        <!-- Sources -->
+        <div>
+          <h3 class="font-bold text-white mb-4">Sources</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="https://starrail.hoyoverse.com" class="text-slate-400 hover:text-gold transition-colors" target="_blank">Official Website</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-slate-800/60 text-center text-xs text-slate-500">
+        <p>&copy; 2024 Astral Archives. Fan project. All game content is property of HoYoverse.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Script -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+---
+import { type Entry, getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+interface CharacterProps {
+  characters: Entry[];
+}
+
+const characters = await getCollection('characters');
+---
+
+<MainLayout title="Characters">
+  <section class="py-20 px-4 max-w-7xl mx-auto">
+    <nav class="text-sm text-slate-500 mb-8">
+      <a href="/" class="hover:text-gold transition-colors">Home</a>
+      <span class="mx-2">›</span>
+      <a href="/characters" class="hover:text-gold transition-colors">Characters</a>
+    </nav>
+
+    <div class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Character Archives</h1>
+      <p class="text-slate-400 max-w-3xl">A comprehensive database of characters from the Honkai: Star Rail universe, including Trailblazers, crew members, allies, and notable figures across the cosmos.</p>
+    </div>
+
+    <!-- Elements Filter -->
+    <div class="mb-8 flex flex-wrap gap-2">
+      <button
+        class="px-4 py-2 rounded-full slate-card text-sm font-semibold transition-all duration-200 hover:border-gold/60"
+        type="button"
+        data-element="all"
+      >
+        All Elements
+      </button>
+      {['Physical', 'Fire', 'Ice', 'Lightning', 'Wind', 'Quantum', 'Imaginary'].map(element => (
+        <button
+          class="px-4 py-2 rounded-full slate-card text-sm font-semibold transition-all duration-200 hover:border-gold/60"
+          type="button"
+          data-element={element}
+        >
+          {element}
+        </button>
+      ))}
+    </div>
+
+    <!-- Characters Grid -->
+    <div id="character-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {characters
+        .filter(c => c.data.canonStatus === 'confirmed')
+        .map((character: any) => (
+        <a href={`/characters/${character.id}`} class="group block slate-card rounded-xl p-4 hover:shadow-2xl hover:border-gold/50 transition-all duration-300 character-card" data-element={character.data.element}>
+          <div class="flex flex-col items-center text-center">
+            <div class="w-24 h-36 rounded-lg bg-slate-800/60 flex items-center justify-center mb-3">
+              {character.data.image ? (
+                <img src={character.data.image} alt={character.data.name} class="w-full h-full object-cover rounded" />
+              ) : existsSync(resolve('public/images/characters', `${character.id}.png`)) ? (
+                <img src={`/images/characters/${character.id}.png`} alt={character.data.name} class="w-full h-full object-cover rounded" />
+              ) : (
+                <div class="typographic-plate items-center justify-center">
+                  <div class="catalog-id text-xs">{character.id}</div>
+                  <div class="character-name text-sm">{character.data.name}</div>
+                </div>
+              )}
+            </div>
+            <h3 class="text-sm font-serif font-bold text-white mb-1 line-clamp-2 group-hover:text-gold transition-colors">{character.data.name}</h3>
+            <p class="text-xs text-slate-400 mb-2 line-clamp-1">{character.data.title}</p>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-slate-800 text-gold border border-gold/30">{character.data.element}</span>
+              <span class="text-xs text-amber-400 font-medium">{'★'.repeat(character.data.rarity)}</span>
+            </div>
+            <span class="text-[10px] text-slate-400 mono-badge">{character.data.path}</span>
+          </div>
+        </a>
+        ))}
+    </div>
+  </section>
+
+  <script>
+    const filterButtons = document.querySelectorAll('[data-element]');
+    const characterCards = document.querySelectorAll('.character-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const element = btn.getAttribute('data-element');
+
+        characterCards.forEach(card => {
+          const cardElement = card.getAttribute('data-element');
+          if (element === 'all' || cardElement === element) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</MainLayout>

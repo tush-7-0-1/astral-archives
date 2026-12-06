@@ -1,0 +1,111 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+export async function getStaticPaths() {
+  const allFactions = await getCollection('factions');
+
+  return allFactions.map((faction: CollectionEntry<'factions'>) => ({
+    params: { slug: faction.id },
+    props: { faction }
+  }));
+}
+
+const { faction } = Astro.props;
+const content = faction.data;
+const { Content } = await render(faction);
+
+// Get related characters in this faction
+const characters = await getCollection('characters');
+const relatedCharacters = characters.filter(c =>
+  c.data.canonStatus === 'confirmed' &&
+  c.data.faction === content.name
+).slice(0, 5);
+
+// Get related worlds under this faction
+const worlds = await getCollection('worlds');
+const relatedWorlds = worlds.filter(w =>
+  w.data.canonStatus === 'confirmed' &&
+  w.data.faction === content.name
+).slice(0, 3);
+---
+
+<MainLayout title={content.name}>
+  <section class="py-20 px-4 max-w-5xl mx-auto">
+    <nav class="text-sm text-slate-500 mb-8">
+      <a href="/" class="hover:text-gold transition-colors">Home</a>
+      <span class="mx-2">›</span>
+      <a href="/factions" class="hover:text-gold transition-colors">Factions</a>
+      <span class="mx-2">›</span>
+      <span class="text-slate-300">{content.name}</span>
+    </nav>
+
+    <div class="glass-panel rounded-2xl p-8 md:p-12 shadow-2xl border border-gold/30">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Faction Info -->
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-4 mb-6">
+            <h1 class="text-3xl md:text-4xl font-serif font-bold text-white">{content.name}</h1>
+            <span class="text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-amber-950/40 text-gold border border-gold/30">Leader: {content.leader}</span>
+          </div>
+
+          <div class="flex items-center gap-4 mb-6 text-xs">
+            <span class="text-slate-400 bg-slate-800/60 px-3 py-1 rounded-full font-semibold text-gold">{content.title || 'Faction'}</span>
+            <span class="text-slate-400">Spoiler: {content.spoilerLevel === 'None' ? 'None' : content.spoilerLevel === 'Moderate' ? 'Moderate' : 'High'}</span>
+          </div>
+
+          <div class="mb-8">
+            <h2 class="text-2xl font-serif font-bold text-white mb-4">Description</h2>
+            <p class="text-slate-300 leading-relaxed prose prose-invert">{content.description}</p>
+          </div>
+
+          <div class="mb-8">
+            <h2 class="text-2xl font-serif font-bold text-white mb-4">Ideology</h2>
+            <p class="text-gold italic">{content.ideology}</p>
+          </div>
+
+          <div class="mb-8">
+            <h2 class="text-2xl font-serif font-bold text-white mb-4">History</h2>
+            <div class="[&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1">
+              <Content />
+            </div>
+          </div>
+
+          <!-- Related Characters -->
+          {relatedCharacters.length > 0 && (
+          <div class="mb-8">
+            <h2 class="text-2xl font-serif font-bold text-white mb-4">Key Members</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {relatedCharacters.map((relChar: CollectionEntry<'characters'>) => (
+                <a href={`/characters/${relChar.id}`} class="glass-panel p-4 rounded-lg hover:border-gold/50 transition-all">
+                  <h3 class="font-serif font-bold text-white text-base">{relChar.data.name}</h3>
+                  <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                    {relChar.data.introduction}
+                  </p>
+                </a>
+              ))}
+            </div>
+          </div>
+          )}
+
+          <!-- Related Worlds -->
+          {relatedWorlds.length > 0 && (
+          <div class="mb-8">
+            <h2 class="text-2xl font-serif font-bold text-white mb-4">Domains</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {relatedWorlds.map((relWorld: CollectionEntry<'worlds'>) => (
+                <a href={`/worlds/${relWorld.id}`} class="glass-panel p-4 rounded-lg hover:border-gold/50 transition-all">
+                  <h3 class="font-serif font-bold text-white text-base">{relWorld.data.name}</h3>
+                  <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                    {relWorld.data.overview}
+                  </p>
+                </a>
+              ))}
+            </div>
+          </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

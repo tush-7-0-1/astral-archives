@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+interface FactionProps {
+  factions: any[];
+}
+
+const factions = await getCollection('factions');
+---
+
+<MainLayout title="Factions">
+  <section class="py-20 px-4 max-w-7xl mx-auto">
+    <nav class="text-sm text-slate-500 mb-8">
+      <a href="/" class="hover:text-gold transition-colors">Home</a>
+      <span class="mx-2">›</span>
+      <a href="/factions" class="hover:text-gold transition-colors">Factions</a>
+    </nav>
+
+    <div class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Factions & Organizations</h1>
+      <p class="text-slate-400 max-w-3xl">A comprehensive archive of major factions, organizations, and factions that shape the political and social landscape of the Honkai: Star Rail universe.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {factions
+        .filter((f: any) => f.data.canonStatus === 'confirmed')
+        .map((faction: any) => (
+        <div class="slate-card p-6 rounded-xl hover:border-gold/60 transition-all duration-300">
+          <h3 class="text-xl font-serif font-bold text-white hover:text-gold transition-colors mb-3">{faction.data.name}</h3>
+          <p class="text-xs text-amber-400 mb-3 font-semibold">Leader: {faction.data.leader}</p>
+          <p class="text-slate-300 text-sm mb-4 line-clamp-3">{faction.data.description}</p>
+          <div class="pt-3 border-t border-slate-800">
+            <a href={`/factions/${faction.id}`} class="text-xs text-gold hover:underline">Read more →</a>
+          </div>
+        </div>
+        ))}
+    </div>
+  </section>
+</MainLayout>

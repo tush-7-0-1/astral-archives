@@ -1,0 +1,58 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+export async function getStaticPaths() {
+  const allEvents = await getCollection('timeline');
+
+  return allEvents.map((event: CollectionEntry<'timeline'>) => ({
+    params: { slug: event.id },
+    props: { event }
+  }));
+}
+
+const { event } = Astro.props;
+const content = event.data;
+const { Content } = await render(event);
+---
+
+<MainLayout title={content.title}>
+  <section class="py-20 px-4 max-w-5xl mx-auto">
+    <nav class="text-sm text-slate-500 mb-8">
+      <a href="/" class="hover:text-gold transition-colors">Home</a>
+      <span class="mx-2">›</span>
+      <a href="/timeline" class="hover:text-gold transition-colors">Timeline</a>
+      <span class="mx-2">›</span>
+      <span class="text-slate-300">{content.title}</span>
+    </nav>
+
+    <div class="glass-panel rounded-2xl p-8 md:p-12 shadow-2xl border border-gold/30">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Event Info -->
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-4 mb-6">
+            <h1 class="text-3xl md:text-4xl font-serif font-bold text-white">{content.title}</h1>
+            <span class="text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-amber-950/40 text-gold border border-gold/30">{content.era}</span>
+          </div>
+
+          <div class="flex items-center gap-4 mb-6 text-xs">
+            <span class="text-slate-400 bg-slate-800/60 px-3 py-1 rounded-full font-semibold text-gold">{content.significance}</span>
+            <span class="text-slate-400">Spoiler: {content.spoilerLevel === 'None' ? 'None' : content.spoilerLevel === 'Moderate' ? 'Moderate' : 'High'}</span>
+          </div>
+
+          <div class="mb-8">
+            <h2 class="text-2xl font-serif font-bold text-white mb-4">Description</h2>
+            <p class="text-slate-300 leading-relaxed prose prose-invert">{content.description}</p>
+          </div>
+
+          <div class="mb-8">
+            <h2 class="text-2xl font-serif font-bold text-white mb-4">Details</h2>
+            <div class="[&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1">
+              <Content />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

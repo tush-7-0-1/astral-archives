@@ -1,0 +1,51 @@
+---
+id: aeons-characters
+title: "Aeons & Characters"
+type: "relationship-group"
+nodes:
+  - id: "herta"
+    label: "Herta"
+    type: "aeon"
+    image: "/aeons/herta.png"
+  - id: "ix"
+    label: "IX"
+    type: "aeon"
+    image: "/aeons/ix.png"
+  - id: "nous"
+    label: "Nous"
+    type: "aeon"
+    image: "/aeons/nous.png"
+  - id: "yaoshi"
+    label: "Yaoshi"
+    type: "aeon"
+    image: "/aeons/yaoshi.png"
+  - id: "lan"
+    label: "Lan"
+    type: "aeon"
+    image: "/aeons/lan.png"
+  - id: "nanook"
+    label: "Nanook"
+    type: "aeon"
+    image: "/aeons/nanook.png"
+edges:
+  - source: "nous"
+    target: "herta"
+    strength: 0.8
+    relationship: "Embraces"
+    description: "Nous embraces Herta's scientific perfectionism as the ultimate expression of abundance."
+  - source: "herta"
+    target: "ix"
+    strength: 0.6
+    relationship: "Contrast"
+    description: "Herta's obsession with order contrasts with IX's nihilistic void."
+  - source: "lan"
+    target: "nanook"
+    strength: 0.9
+    relationship: "Cycle"
+    description: "Lan's Destruction completes the cycle that Nanook's Abundance initiates."
+  - source: "yaoshi"
+    target: "nous"
+    strength: 0.7
+    relationship: "Antagonism"
+    description: "Yaoshi's creation conflicts with Nous's pursuit of the unknown."
+---

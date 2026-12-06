@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astral Archives Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2a 50%, #0a0a1a 100%);
+            color: #e5e5e5;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #d4af37, #ffedd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .icons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+        .icon {
+            font-size: 3rem;
+        }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        a {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, #d4af37, #f59e0b);
+            color: #0a0a1a;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 9999px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+        .build-info {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .build-info h3 {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .metric {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        .metric-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Astral Archives</h1>
+        <p style="font-size: 1.2rem; color: #888; max-width: 600px; margin: 0 auto 2rem;">
+            Honkai: Star Rail Lore Encyclopedia & Relationship Explorer
+        </p>
+
+        <div class="icons">
+            <div class="icon">🧭</div>
+            <div class="icon">⭐</div>
+            <div class="icon">🌌</div>
+            <div class="icon">🔗</div>
+        </div>
+
+        <div class="links">
+            <a href="/characters/">📚 Browse Characters</a>
+            <a href="/aeons/">⚡ View Aeons</a>
+            <a href="/worlds/">🌍 Explore Worlds</a>
+            <a href="/factions/">🏢 Factions & Syndicates</a>
+            <a href="/timeline/">📜 Timeline Events</a>
+            <a href="/relationships/">🔗 Relationship Explorer</a>
+        </div>
+
+        <div class="build-info">
+            <h3>✅ Build Status: SUCCESS</h3>
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-value">34</div>
+                    <div class="metric-label">Pages Built</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">9+</div>
+                    <div class="metric-label">Characters</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">5</div>
+                    <div class="metric-label">Aeons</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">5</div>
+                    <div class="metric-label">Worlds</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">5</div>
+                    <div class="metric-label">Factions</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

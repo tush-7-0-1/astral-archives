@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+interface AeonProps {
+  aeons: any[];
+}
+
+const aeons = await getCollection('aeons');
+---
+
+<MainLayout title="Aeons">
+  <section class="py-20 px-4 max-w-7xl mx-auto">
+    <nav class="text-sm text-slate-500 mb-8">
+      <a href="/" class="hover:text-gold transition-colors">Home</a>
+      <span class="mx-2">›</span>
+      <a href="/aeons" class="hover:text-gold transition-colors">Aeons</a>
+    </nav>
+
+    <div class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">The Aeons</h1>
+      <p class="text-slate-400 max-w-3xl">The divine beings who shaped the cosmos through their Ideals and Ideals. Each Aeon represents a fundamental concept that governs aspects of the universe.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {aeons
+        .filter((a: any) => a.data.canonStatus === 'confirmed')
+        .map((aeon: any) => (
+        <div class="slate-card p-6 rounded-xl hover:border-gold/60 transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-950/40 text-gold border border-gold/30 uppercase tracking-widest">{aeon.data.path}</span>
+            <span class="text-xs text-slate-400 mono-badge">{aeon.data.status}</span>
+          </div>
+          <h3 class="text-xl font-serif font-bold text-white hover:text-gold transition-colors mb-3">{aeon.data.name}</h3>
+          <p class="text-amber-200/80 italic text-sm mb-4">"{aeon.data.ideal}"</p>
+          <p class="text-slate-300 text-sm mb-4">{aeon.data.description}</p>
+          <a href={`/aeons/${aeon.id}`} class="text-xs text-gold hover:underline flex items-center gap-1">
+            Read more <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7 7-7"/></svg>
+          </a>
+        </div>
+        ))}
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,260 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../layouts/MainLayout.astro';
+
+interface HomepageProps {
+  characters: any[];
+  aeons: any[];
+  worlds: any[];
+  factions: any[];
+  events: any[];
+}
+
+const characters = (await getCollection('characters')).filter(c => c.data.canonStatus === 'confirmed');
+const aeons = (await getCollection('aeons')).filter(a => a.data.canonStatus === 'confirmed');
+const worlds = (await getCollection('worlds')).filter(w => w.data.canonStatus === 'confirmed');
+const factions = (await getCollection('factions')).filter(f => f.data.canonStatus === 'confirmed');
+const events = (await getCollection('timeline')).filter(e => e.data.canonStatus === 'confirmed');
+---
+
+<MainLayout title="Astral Archives · Honkai: Star Rail">
+  <!-- Hero Section -->
+  <section class="relative min-h-[85vh] flex items-center justify-center px-4 overflow-hidden pt-16">
+    <div class="absolute inset-0 z-0 opacity-30"></div>
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-900/60 via-slate-950 to-black"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center space-y-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full slate-card text-xs text-gold uppercase tracking-widest">
+        <span class="w-2 h-2 rounded-full bg-gold"></span>
+        <span>Interstellar Archive</span>
+      </div>
+
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-none">
+        ASTRAL <span class="text-gold">ARCHIVES</span>
+      </h1>
+
+      <p class="text-lg md:text-xl max-w-2xl mx-auto text-slate-300 leading-relaxed">
+        An interconnected digital encyclopedia and lore archive of the Honkai: Star Rail universe. Explore characters, Aeons, worlds, factions, and the stellar timeline.
+      </p>
+
+      <!-- Global Search Bar -->
+      <div class="max-w-xl mx-auto">
+        <div class="relative">
+          <input
+            type="text"
+            id="global-search"
+            placeholder="Search characters, aeons, worlds, factions..."
+            class="w-full px-6 py-3 rounded-xl slate-card text-white placeholder-slate-400 focus:outline-none focus:border-gold/50 transition-all duration-300 pr-12 text-sm"
+          />
+          <div class="absolute right-4 top-1/2 -translate-y-1/2 text-gold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </div>
+        <!-- Search Results Dropdown -->
+        <div id="search-results" class="absolute left-0 right-0 mt-2 slate-card rounded-xl max-h-96 overflow-y-auto hidden z-50 text-left p-2 shadow-2xl border border-gold/30"></div>
+      </div>
+
+      <!-- Quick Navigation Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+        <a href="/characters" class="px-4 py-1.5 rounded-lg slate-card text-xs uppercase tracking-wider text-slate-300 hover:text-gold transition-colors">Characters ({characters.length})</a>
+        <a href="/aeons" class="px-4 py-1.5 rounded-lg slate-card text-xs uppercase tracking-wider text-slate-300 hover:text-gold transition-colors">Aeons ({aeons.length})</a>
+        <a href="/worlds" class="px-4 py-1.5 rounded-full slate-card text-xs uppercase tracking-wider text-slate-300 hover:text-gold transition-colors">Worlds ({worlds.length})</a>
+        <a href="/factions" class="px-4 py-1.5 rounded-lg slate-card text-xs uppercase tracking-wider text-slate-300 hover:text-gold transition-colors">Factions ({factions.length})</a>
+        <a href="/timeline" class="px-4 py-1.5 rounded-lg slate-card text-xs uppercase tracking-wider text-amber-400 border border-amber-500/40">Timeline ({events.length})</a>
+        <a href="/media" class="px-4 py-1.5 rounded-lg slate-card text-xs uppercase tracking-wider text-slate-300 hover:text-gold transition-colors">Media</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Characters -->
+  <section id="characters" class="py-20 px-4 max-w-7xl mx-auto">
+    <div class="flex justify-between items-end mb-12 pb-4 border-b border-slate-800">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-gold font-semibold">Character Index</span>
+        <h2 class="text-3xl md:text-4xl font-serif text-white mt-1">Featured Characters</h2>
+      </div>
+      <a href="/characters" class="text-xs uppercase tracking-widest text-gold hover:underline flex items-center gap-1">View All Characters &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {characters.slice(0, 8).map((char: any) => (
+        <a href={`/characters/${char.id}`} class="block slate-card p-5 rounded-xl group hover:border-gold/50 transition-all duration-300 flex flex-col">
+          <div class="flex justify-between items-start mb-3">
+            <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-slate-800 text-gold border border-gold/30">{char.data.element}</span>
+            <span class="text-xs text-amber-400 font-medium">{'★'.repeat(char.data.rarity)}</span>
+          </div>
+          <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold transition-colors mb-1">{char.data.name}</h3>
+          <p class="text-xs text-slate-400 mb-2">{char.data.title}</p>
+          <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed mt-auto">{char.data.introduction}</p>
+          <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-[11px] text-slate-400">
+            <span>{char.data.faction}</span>
+            <span class="text-gold">Explore &rarr;</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured Aeons -->
+  <section id="aeons" class="py-16 px-4 max-w-7xl mx-auto">
+    <div class="flex justify-between items-end mb-12 pb-4 border-b border-slate-800">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-gold font-semibold">Aeon Codex</span>
+        <h2 class="text-3xl md:text-4xl font-serif text-white mt-1">The Aeons</h2>
+      </div>
+      <a href="/aeons" class="text-xs uppercase tracking-widest text-gold hover:underline">All Aeons &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {aeons.map((aeon: any) => (
+        <div class="slate-card p-6 rounded-xl hover:border-gold/60 transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-950/40 text-gold border border-gold/30 uppercase tracking-widest">{aeon.data.path}</span>
+            <span class="text-xs text-slate-400 font-mono">{aeon.data.status}</span>
+          </div>
+          <h3 class="text-xl font-serif font-bold text-white hover:text-gold transition-colors mb-2">{aeon.data.name}</h3>
+          <p class="text-xs text-amber-200/80 italic mb-3">"{aeon.data.ideal}"</p>
+          <p class="text-xs text-slate-300 leading-relaxed">{aeon.data.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Worlds & Factions Section -->
+  <section id="worlds" class="py-16 px-4 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <!-- Worlds -->
+      <div>
+        <div class="flex justify-between items-end mb-8 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Stellar Locations</span>
+            <h2 class="text-2xl md:text-3xl font-serif text-white mt-1">Worlds & Civilizations</h2>
+          </div>
+          <a href="/worlds" class="text-xs uppercase tracking-widest text-gold hover:underline">All &rarr;</a>
+        </div>
+        <div class="space-y-3">
+          {worlds.slice(0, 5).map((world: any) => (
+            <div class="slate-card p-4 rounded-xl hover:border-gold/50 transition-all">
+              <h3 class="text-base font-serif font-bold text-white flex justify-between items-start">
+                <span>{world.data.name}</span>
+                <span class="text-[10px] text-slate-400 mono-badge">{world.data.faction}</span>
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">{world.data.overview}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Factions -->
+      <section id="factions">
+        <div class="flex justify-between items-end mb-8 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Organized Powers</span>
+            <h2 class="text-2xl md:text-3xl font-serif text-white mt-1">Factions & Syndicates</h2>
+          </div>
+          <a href="/factions" class="text-xs uppercase tracking-widest text-gold hover:underline">All &rarr;</a>
+        </div>
+        <div class="space-y-3">
+          {factions.map((faction: any) => (
+            <div class="slate-card p-4 rounded-xl hover:border-gold/50 transition-all">
+              <h3 class="text-base font-serif font-bold text-white">{faction.data.name}</h3>
+              <p class="text-xs text-slate-400 mt-1">Leader: {faction.data.leader}</p>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">{faction.data.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Timeline Snapshot -->
+  <section class="py-20 px-4 max-w-7xl mx-auto">
+    <div class="slate-card p-8 md:p-12 rounded-2xl text-center">
+      <span class="text-xs uppercase tracking-widest text-gold font-semibold">Historical Record</span>
+      <h2 class="text-3xl md:text-4xl font-serif text-white mt-2 mb-6">Important Events</h2>
+      <div class="space-y-4 text-left max-w-3xl mx-auto">
+        {events.slice(0, 3).map((event: any) => (
+          <div class="border-l-4 border-gold/30 pl-4">
+            <h3 class="text-base font-serif font-bold text-white">{event.data.title}</h3>
+            <p class="text-xs text-slate-400 mt-1">{event.data.description}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-6 pt-4 border-t border-slate-800 text-center">
+        <a href="/timeline" class="text-sm text-gold hover:underline">View Complete Timeline →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Media Callout -->
+  <section class="py-20 px-4 max-w-7xl mx-auto mb-24">
+    <div class="slate-card p-8 md:p-12 rounded-2xl text-center">
+      <span class="text-xs uppercase tracking-widest text-gold font-semibold">Media Archive</span>
+      <h2 class="text-3xl md:text-4xl font-serif text-white mt-2 mb-4">Official Media Collection</h2>
+      <p class="text-slate-300 mb-6 max-w-2xl mx-auto">
+        Official music, videos, artwork, and other media from the Honkai: Star Rail universe.
+      </p>
+      <div class="pt-2">
+        <a href="/media" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold text-slate-950 font-semibold text-sm hover:bg-amber-500 transition-all">
+          <span>Access Media Archive</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client-side Search Logic -->
+  <script define:vars={{ characters, aeons, worlds, factions }}>
+    const searchInput = document.getElementById('global-search');
+    const resultsContainer = document.getElementById('search-results');
+
+    const allEntities = [
+      ...characters.map((c: any) => ({ name: c.data.name, type: 'Character', url: `/characters/${c.id}`, desc: c.data.title })),
+      ...aeons.map((a: any) => ({ name: a.data.name, type: 'Aeon', url: `/aeons/${a.id}`, desc: a.data.ideal })),
+      ...worlds.map((w: any) => ({ name: w.data.name, type: 'World', url: `/worlds/${w.id}`, desc: w.data.overview })),
+      ...factions.map((f: any) => ({ name: f.data.name, type: 'Faction', url: `/factions/${f.id}`, desc: f.data.description }))
+    ];
+
+    if (searchInput && resultsContainer) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        if (!query) {
+          resultsContainer.classList.add('hidden');
+          resultsContainer.innerHTML = '';
+          return;
+        }
+
+        const matches = allEntities.filter((item: any) =>
+          item.name.toLowerCase().includes(query) ||
+          (item.desc && item.desc.toLowerCase().includes(query))
+        ).slice(0, 6);
+
+        if (matches.length === 0) {
+          resultsContainer.innerHTML = '<div class="p-3 text-xs text-slate-400">No archival records found.</div>';
+          resultsContainer.classList.remove('hidden');
+          return;
+        }
+
+        resultsContainer.innerHTML = matches.map((item: any) => `
+          <a href="${item.url}" class="block p-3 rounded-lg hover:bg-slate-800/60 transition-colors border-b border-slate-800/50 last:border-0">
+            <div class="flex justify-between items-center">
+              <span class="text-sm font-serif font-bold text-white">${item.name}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-slate-900 text-gold border border-gold/20 uppercase">${item.type}</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 truncate">${item.desc}</p>
+          </a>
+        `).join('');
+
+        resultsContainer.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (searchInput && !searchInput.contains(e.target) && resultsContainer && !resultsContainer.contains(e.target)) {
+          resultsContainer.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</MainLayout>
