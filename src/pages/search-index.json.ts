@@ -1,5 +1,10 @@
 import { getCollection } from 'astro:content';
 
+function truncate(str: string, max = 80): string {
+  if (str.length <= max) return str;
+  return str.slice(0, max - 1).trimEnd() + '…';
+}
+
 export async function GET() {
   const searchIndex = [];
 
@@ -17,7 +22,7 @@ export async function GET() {
     }
   }
 
-  // Aeons
+  // Aeons - subtitle = Path from frontmatter
   const aeons = await getCollection('aeons');
   for (const entry of aeons) {
     if (entry.data.canonStatus === 'confirmed') {
@@ -26,12 +31,12 @@ export async function GET() {
         title: entry.data.name,
         type: 'aeon',
         url: `/aeons/${slug}/`,
-        subtitle: entry.data.title,
+        subtitle: entry.data.path,
       });
     }
   }
 
-  // Worlds
+  // Worlds - truncate overview to ~80 chars
   const worlds = await getCollection('worlds');
   for (const entry of worlds) {
     if (entry.data.canonStatus === 'confirmed') {
@@ -40,12 +45,12 @@ export async function GET() {
         title: entry.data.name,
         type: 'world',
         url: `/worlds/${slug}/`,
-        subtitle: entry.data.overview,
+        subtitle: truncate(entry.data.overview),
       });
     }
   }
 
-  // Factions
+  // Factions - truncate description to ~80 chars
   const factions = await getCollection('factions');
   for (const entry of factions) {
     if (entry.data.canonStatus === 'confirmed') {
@@ -54,12 +59,12 @@ export async function GET() {
         title: entry.data.name,
         type: 'faction',
         url: `/factions/${slug}/`,
-        subtitle: entry.data.ideology,
+        subtitle: truncate(entry.data.description),
       });
     }
   }
 
-  // Timeline
+  // Timeline - page exists at src/pages/timeline/[slug].astro
   const timeline = await getCollection('timeline');
   for (const entry of timeline) {
     if (entry.data.canonStatus === 'confirmed') {
@@ -73,15 +78,14 @@ export async function GET() {
     }
   }
 
-  // Media
+  // Media - use exact case-sensitive frontmatter id for anchor link
   const media = await getCollection('media');
   for (const entry of media) {
     if (entry.data.canonStatus === 'confirmed') {
-      const slug = entry.id.split('/').pop();
       searchIndex.push({
         title: entry.data.title,
         type: 'media',
-        url: `/media/${slug}/`,
+        url: `/media/#${entry.data.id}`,
         subtitle: entry.data.creator,
       });
     }

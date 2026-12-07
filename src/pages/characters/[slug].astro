@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
+import MediaCard from '../../components/MediaCard.astro';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -64,7 +65,7 @@ const relatedMedia = allMedia.filter(
         </div>
 
         <!-- Stat Block -->
-        <div class="slate-card rounded-xl p-4 w-full max-w-xs">
+        <div class="slate-card p-4 w-full max-w-xs">
           <div class="ledger-item mb-2">
             <span class="ledger-label">Element</span>
             <span class="ledger-value text-gold">{content.element}</span>
@@ -93,7 +94,7 @@ const relatedMedia = allMedia.filter(
       <div class="lg:col-span-8">
         <div class="flex items-center gap-4 mb-6">
           <h1 class="text-3xl md:text-4xl font-bold text-white">{content.name}</h1>
-          <span class="text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-amber-950/40 text-gold border border-gold/30">{content.element}</span>
+          <span class="text-xs uppercase tracking-wider px-3 py-1 bg-amber-950/40 text-gold border border-gold/30">{content.element}</span>
         </div>
 
         <div class="mb-8">
@@ -112,72 +113,9 @@ const relatedMedia = allMedia.filter(
           <div class="mt-8 mb-3">
             <h2 class="text-2xl font-bold text-white mb-4">Media</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {relatedMedia.map((mediaItem: CollectionEntry<'media'>) => {
-                const videoId = mediaItem.data.type === 'youtube' ? mediaItem.data.id : null;
-                const thumbnailSrc = mediaItem.data.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null);
-
-                return (
-                  <div class="slate-card p-4 rounded-lg">
-                    <div class="video-slot mb-3" data-video-id={videoId ?? undefined}>
-                      {videoId ? (
-                        <>
-                          <button
-                            type="button"
-                            class="video-thumb group relative block w-full aspect-video rounded-lg overflow-hidden bg-slate-900 cursor-pointer"
-                            aria-label={`Play video: ${mediaItem.data.title}`}
-                          >
-                            {thumbnailSrc && (
-                              <img
-                                src={thumbnailSrc}
-                                alt={mediaItem.data.title}
-                                loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                              />
-                            )}
-                            <span class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                              <span class="w-12 h-12 rounded-full bg-black/80 border border-gold/60 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
-                                <svg class="w-5 h-5 text-gold ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-                                  <path d="M8 5v14l11-7z" />
-                                </svg>
-                              </span>
-                            </span>
-                          </button>
-                          <template class="video-iframe-template">
-                            <iframe
-                              src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
-                              title={mediaItem.data.title}
-                              class="w-full aspect-video rounded-lg"
-                              frameborder="0"
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                              referrerpolicy="strict-origin-when-cross-origin"
-                              allowfullscreen
-                            ></iframe>
-                          </template>
-                        </>
-                      ) : (
-                        thumbnailSrc && (
-                          <img
-                            src={thumbnailSrc}
-                            alt={mediaItem.data.title}
-                            loading="lazy"
-                            class="w-full aspect-video rounded-lg object-cover"
-                          />
-                        )
-                      )}
-                    </div>
-                    <h3 class="font-serif font-bold text-white text-base mb-1">{mediaItem.data.title}</h3>
-                    <p class="text-xs text-amber-400 mb-2 font-semibold">{mediaItem.data.category}</p>
-                    <a
-                      href={mediaItem.data.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-xs text-gold hover:underline"
-                    >
-                      Watch →
-                    </a>
-                  </div>
-                );
-              })}
+              {relatedMedia.map((mediaItem: CollectionEntry<'media'>) => (
+                <MediaCard item={mediaItem} />
+              ))}
             </div>
           </div>
         )}
@@ -188,7 +126,7 @@ const relatedMedia = allMedia.filter(
             <h2 class="text-2xl font-bold text-white mb-4">Related Characters</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {relatedCharacters.map((relChar: CollectionEntry<'characters'>) => (
-                <a href={`/characters/${relChar.id}`} class="slate-card p-4 rounded-lg hover:border-gold/50 transition-all">
+                <a href={`/characters/${relChar.id}`} class="slate-card p-4 hover:border-gold/50 transition-all">
                   <h3 class="font-serif font-bold text-white text-base">{relChar.data.name}</h3>
                   <p class="text-xs text-slate-400 mt-1 line-clamp-2">
                     {relChar.data.introduction}
@@ -202,15 +140,3 @@ const relatedMedia = allMedia.filter(
     </div>
   </section>
 </MainLayout>
-
-<script>
-  document.querySelectorAll<HTMLElement>('.video-slot').forEach((slot) => {
-    const thumb = slot.querySelector<HTMLButtonElement>('.video-thumb');
-    const template = slot.querySelector<HTMLTemplateElement>('.video-iframe-template');
-    if (!thumb || !template) return;
-    thumb.addEventListener('click', () => {
-      const iframeNode = template.content.cloneNode(true);
-      slot.replaceChildren(iframeNode);
-    }, { once: true });
-  });
-</script>

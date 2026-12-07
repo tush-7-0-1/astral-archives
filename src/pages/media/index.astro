@@ -148,20 +148,7 @@ const categories = Array.from(new Set(confirmedMedia.map(m => m.data.category)))
   </section>
 
   <script>
-    function initVideoSlots() {
-      document.querySelectorAll<HTMLElement>('.video-slot').forEach((slot) => {
-        const thumb = slot.querySelector<HTMLButtonElement>('.video-thumb');
-        const template = slot.querySelector<HTMLTemplateElement>('.video-iframe-template');
-        if (!thumb || !template) return;
-        thumb.addEventListener('click', () => {
-          const iframeNode = template.content.cloneNode(true);
-          slot.replaceChildren(iframeNode);
-        }, { once: true });
-      });
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
-      initVideoSlots();
 
       const btnGrid = document.getElementById('btn-media-grid');
       const btnLedger = document.getElementById('btn-media-ledger');

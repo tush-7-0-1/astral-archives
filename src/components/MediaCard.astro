@@ -10,7 +10,14 @@ const videoId = isYouTube ? data.id : null;
 const thumbnailSrc = data.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null);
 ---
 
-<div id={`media-${item.id}`} class="slate-card p-4 hover:border-gold/50 transition-all duration-300 media-card flex flex-col justify-between" data-category={data.category} data-id={item.id}>
+<style is:global>
+  .media-card:target {
+    border-color: #c8a96e;
+    box-shadow: 0 0 0 1px #c8a96e, 0 0 16px -4px #c8a96e80;
+  }
+</style>
+
+<div id={item.data.id} class="slate-card p-4 hover:border-gold/50 transition-all duration-300 media-card flex flex-col justify-between" data-category={data.category} data-id={item.data.id}>
   <div>
     <div class="relative mb-3 aspect-video bg-obsidian border border-hairline overflow-hidden rounded-none">
       {isYouTube && videoId ? (
@@ -38,7 +45,7 @@ const thumbnailSrc = data.thumbnail || (videoId ? `https://i.ytimg.com/vi/${vide
           </button>
           <template class="video-iframe-template">
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
               title={data.title}
               class="w-full h-full"
               frameborder="0"
@@ -86,3 +93,17 @@ const thumbnailSrc = data.thumbnail || (videoId ? `https://i.ytimg.com/vi/${vide
     </a>
   </div>
 </div>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null;
+    const thumb = target?.closest<HTMLButtonElement>('.video-thumb');
+    if (!thumb) return;
+
+    const slot = thumb.closest<HTMLElement>('.video-slot');
+    const template = slot?.querySelector<HTMLTemplateElement>('.video-iframe-template');
+    if (!slot || !template) return;
+
+    slot.replaceChildren(template.content.cloneNode(true));
+  });
+</script>
