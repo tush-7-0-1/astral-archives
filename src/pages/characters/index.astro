@@ -1,96 +1,288 @@
 ---
 import { type Entry, getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import CharacterCard from '../../components/CharacterCard.astro';
 
-interface CharacterProps {
-  characters: Entry[];
-}
+const characters = (await getCollection('characters')).filter(c => c.data.canonStatus === 'confirmed');
 
-const characters = await getCollection('characters');
+// Extract unique filter values dynamically from collection
+const elements = Array.from(new Set(characters.map(c => c.data.element))).sort();
+const paths = Array.from(new Set(characters.map(c => c.data.path))).sort();
+const factions = Array.from(new Set(characters.map(c => c.data.faction))).sort();
 ---
 
-<MainLayout title="Characters">
-  <section class="py-20 px-4 max-w-7xl mx-auto">
-    <nav class="text-sm text-slate-500 mb-8">
-      <a href="/" class="hover:text-gold transition-colors">Home</a>
-      <span class="mx-2">›</span>
-      <a href="/characters" class="hover:text-gold transition-colors">Characters</a>
+<MainLayout title="Character Archives">
+  <section class="py-12 px-6 lg:px-12 max-w-7xl mx-auto">
+    <!-- Breadcrumb / Header -->
+    <nav class="text-xs font-mono text-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-brass transition-colors">HOME</a>
+      <span>/</span>
+      <span class="text-ink">CHARACTERS</span>
     </nav>
 
-    <div class="mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Character Archives</h1>
-      <p class="text-slate-400 max-w-3xl">A comprehensive database of characters from the Honkai: Star Rail universe, including Trailblazers, crew members, allies, and notable figures across the cosmos.</p>
+    <div class="mb-10 pb-6 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <div class="font-mono text-xs text-brass uppercase tracking-widest mb-2">[DB_REGISTRY // CHARACTERS]</div>
+        <h1 class="text-4xl md:text-5xl font-serif font-bold text-ink">Character Archives</h1>
+        <p class="text-sm text-muted mt-2 max-w-2xl">
+          Comprehensive dossier of personnel, trailblazers, and historical figures across stellar systems.
+        </p>
+      </div>
+
+      <!-- View Toggle & Live Counter -->
+      <div class="flex items-center gap-4">
+        <div id="live-counter" class="font-mono text-xs text-brass bg-surface px-3 py-2 border border-hairline">
+          SHOWING {characters.length} / {characters.length}
+        </div>
+        <div class="flex border border-hairline bg-surface">
+          <button id="btn-grid" type="button" class="px-3 py-2 text-xs font-mono uppercase bg-obsidian text-brass border-r border-hairline transition-colors">
+            [ GRID ]
+          </button>
+          <button id="btn-ledger" type="button" class="px-3 py-2 text-xs font-mono uppercase text-muted hover:text-ink transition-colors">
+            [ LEDGER ]
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- Elements Filter -->
-    <div class="mb-8 flex flex-wrap gap-2">
-      <button
-        class="px-4 py-2 rounded-full slate-card text-sm font-semibold transition-all duration-200 hover:border-gold/60"
-        type="button"
-        data-element="all"
-      >
-        All Elements
-      </button>
-      {['Physical', 'Fire', 'Ice', 'Lightning', 'Wind', 'Quantum', 'Imaginary'].map(element => (
-        <button
-          class="px-4 py-2 rounded-full slate-card text-sm font-semibold transition-all duration-200 hover:border-gold/60"
-          type="button"
-          data-element={element}
-        >
-          {element}
+    <!-- Hairline Filter Bar -->
+    <div class="mb-10 p-4 border border-hairline bg-surface space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-hairline">
+        <div class="font-mono text-xs text-brass uppercase tracking-widest">Filter Parameters</div>
+        <button id="reset-filters" type="button" class="font-mono text-xs text-muted hover:text-brass transition-colors uppercase">
+          [ Reset All ]
         </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Element Filter -->
+        <div>
+          <label class="block font-mono text-[10px] text-muted uppercase tracking-wider mb-1">Element</label>
+          <select id="filter-element" class="w-full bg-obsidian border border-hairline text-ink font-mono text-xs px-3 py-2 focus:outline-none focus:border-brass">
+            <option value="all">All Elements ({elements.length})</option>
+            {elements.map(el => (
+              <option value={el}>{el}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Path Filter -->
+        <div>
+          <label class="block font-mono text-[10px] text-muted uppercase tracking-wider mb-1">Path</label>
+          <select id="filter-path" class="w-full bg-obsidian border border-hairline text-ink font-mono text-xs px-3 py-2 focus:outline-none focus:border-brass">
+            <option value="all">All Paths ({paths.length})</option>
+            {paths.map(path => (
+              <option value={path}>{path}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Faction Filter -->
+        <div>
+          <label class="block font-mono text-[10px] text-muted uppercase tracking-wider mb-1">Faction</label>
+          <select id="filter-faction" class="w-full bg-obsidian border border-hairline text-ink font-mono text-xs px-3 py-2 focus:outline-none focus:border-brass">
+            <option value="all">All Factions ({factions.length})</option>
+            {factions.map(faction => (
+              <option value={faction}>{faction}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid View Container -->
+    <div id="character-grid-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {characters.map((character: any) => (
+        <CharacterCard character={character} />
       ))}
     </div>
 
-    <!-- Characters Grid -->
-    <div id="character-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      {characters
-        .filter(c => c.data.canonStatus === 'confirmed')
-        .map((character: any) => (
-        <a href={`/characters/${character.id}`} class="group block slate-card rounded-xl p-4 hover:shadow-2xl hover:border-gold/50 transition-all duration-300 character-card" data-element={character.data.element}>
-          <div class="flex flex-col items-center text-center">
-            <div class="w-24 h-36 rounded-lg bg-slate-800/60 flex items-center justify-center mb-3">
-              {character.data.image ? (
-                <img src={character.data.image} alt={character.data.name} class="w-full h-full object-cover rounded" />
-              ) : existsSync(resolve('public/images/characters', `${character.id}.png`)) ? (
-                <img src={`/images/characters/${character.id}.png`} alt={character.data.name} class="w-full h-full object-cover rounded" />
-              ) : (
-                <div class="typographic-plate items-center justify-center">
-                  <div class="catalog-id text-xs">{character.id}</div>
-                  <div class="character-name text-sm">{character.data.name}</div>
-                </div>
-              )}
-            </div>
-            <h3 class="text-sm font-serif font-bold text-white mb-1 line-clamp-2 group-hover:text-gold transition-colors">{character.data.name}</h3>
-            <p class="text-xs text-slate-400 mb-2 line-clamp-1">{character.data.title}</p>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-slate-800 text-gold border border-gold/30">{character.data.element}</span>
-              <span class="text-xs text-amber-400 font-medium">{'★'.repeat(character.data.rarity)}</span>
-            </div>
-            <span class="text-[10px] text-slate-400 mono-badge">{character.data.path}</span>
-          </div>
-        </a>
-        ))}
+    <!-- Ledger View Container (Hidden by default) -->
+    <div id="character-ledger-view" class="hidden overflow-x-auto border border-hairline bg-surface">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-hairline font-mono text-xs text-brass uppercase">
+            <th class="p-3 cursor-pointer hover:bg-obsidian transition-colors sort-header" data-sort="name">
+              Name <span class="sort-indicator">↕</span>
+            </th>
+            <th class="p-3 cursor-pointer hover:bg-obsidian transition-colors sort-header" data-sort="element">
+              Element <span class="sort-indicator">↕</span>
+            </th>
+            <th class="p-3 cursor-pointer hover:bg-obsidian transition-colors sort-header" data-sort="path">
+              Path <span class="sort-indicator">↕</span>
+            </th>
+            <th class="p-3 cursor-pointer hover:bg-obsidian transition-colors sort-header" data-sort="faction">
+              Faction <span class="sort-indicator">↕</span>
+            </th>
+            <th class="p-3 cursor-pointer hover:bg-obsidian transition-colors sort-header text-right" data-sort="rarity">
+              Rarity <span class="sort-indicator">↕</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline font-mono text-xs">
+          {characters.map((character: any) => {
+            const data = character.data;
+            return (
+              <tr
+                class="character-row hover:bg-obsidian transition-colors cursor-pointer"
+                data-element={data.element}
+                data-path={data.path}
+                data-faction={data.faction}
+                data-name={data.name}
+                data-rarity={data.rarity}
+                onclick={`window.location.href='/characters/${character.id}'`}
+              >
+                <td class="p-3 font-serif font-bold text-ink text-sm flex items-center gap-2">
+                  <span class="text-brass font-mono text-xs">[{character.id}]</span>
+                  <span>{data.name}</span>
+                </td>
+                <td class="p-3 text-muted">{data.element}</td>
+                <td class="p-3 text-muted">{data.path}</td>
+                <td class="p-3 text-muted">{data.faction}</td>
+                <td class="p-3 text-right text-amber-400">{'★'.repeat(data.rarity)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden py-24 text-center border border-hairline bg-surface mt-6">
+      <div class="font-mono text-xs text-muted mb-2">[NO_RECORDS_FOUND]</div>
+      <p class="text-sm text-ink font-serif">No characters match the selected filter parameters.</p>
     </div>
   </section>
 
   <script>
-    const filterButtons = document.querySelectorAll('[data-element]');
-    const characterCards = document.querySelectorAll('.character-card');
+    document.addEventListener('DOMContentLoaded', () => {
+      const btnGrid = document.getElementById('btn-grid');
+      const btnLedger = document.getElementById('btn-ledger');
+      const gridView = document.getElementById('character-grid-view');
+      const ledgerView = document.getElementById('character-ledger-view');
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const element = btn.getAttribute('data-element');
+      const selectElement = document.getElementById('filter-element') as HTMLSelectElement;
+      const selectPath = document.getElementById('filter-path') as HTMLSelectElement;
+      const selectFaction = document.getElementById('filter-faction') as HTMLSelectElement;
+      const resetBtn = document.getElementById('reset-filters');
+      const liveCounter = document.getElementById('live-counter');
+      const emptyState = document.getElementById('empty-state');
 
-        characterCards.forEach(card => {
-          const cardElement = card.getAttribute('data-element');
-          if (element === 'all' || cardElement === element) {
+      const characterCards = document.querySelectorAll('.character-card');
+      const characterRows = document.querySelectorAll('.character-row');
+      const totalCount = characterCards.length;
+
+      // View Toggle
+      btnGrid?.addEventListener('click', () => {
+        gridView?.classList.remove('hidden');
+        ledgerView?.classList.add('hidden');
+        btnGrid.className = 'px-3 py-2 text-xs font-mono uppercase bg-obsidian text-brass border-r border-hairline transition-colors';
+        btnLedger!.className = 'px-3 py-2 text-xs font-mono uppercase text-muted hover:text-ink transition-colors';
+      });
+
+      btnLedger?.addEventListener('click', () => {
+        ledgerView?.classList.remove('hidden');
+        gridView?.classList.add('hidden');
+        btnLedger.className = 'px-3 py-2 text-xs font-mono uppercase bg-obsidian text-brass transition-colors';
+        btnGrid!.className = 'px-3 py-2 text-xs font-mono uppercase text-muted hover:text-ink border-r border-hairline transition-colors';
+      });
+
+      // Filter Logic
+      function applyFilters() {
+        const elVal = selectElement.value;
+        const pathVal = selectPath.value;
+        const factionVal = selectFaction.value;
+
+        let visibleCount = 0;
+
+        characterCards.forEach((card, idx) => {
+          const cElem = card.getAttribute('data-element');
+          const cPath = card.getAttribute('data-path');
+          const cFact = card.getAttribute('data-faction');
+
+          const matchEl = elVal === 'all' || cElem === elVal;
+          const matchPath = pathVal === 'all' || cPath === pathVal;
+          const matchFact = factionVal === 'all' || cFact === factionVal;
+
+          const row = characterRows[idx] as HTMLElement;
+
+          if (matchEl && matchPath && matchFact) {
             card.classList.remove('hidden');
+            if (row) row.style.display = '';
+            visibleCount++;
           } else {
             card.classList.add('hidden');
+            if (row) row.style.display = 'none';
           }
+        });
+
+        if (liveCounter) {
+          liveCounter.textContent = `SHOWING ${visibleCount} / ${totalCount}`;
+        }
+
+        if (emptyState) {
+          if (visibleCount === 0) {
+            emptyState.classList.remove('hidden');
+          } else {
+            emptyState.classList.add('hidden');
+          }
+        }
+      }
+
+      selectElement?.addEventListener('change', applyFilters);
+      selectPath?.addEventListener('change', applyFilters);
+      selectFaction?.addEventListener('change', applyFilters);
+
+      resetBtn?.addEventListener('click', () => {
+        selectElement.value = 'all';
+        selectPath.value = 'all';
+        selectFaction.value = 'all';
+        applyFilters();
+      });
+
+      // Sorting for Ledger table
+      const sortHeaders = document.querySelectorAll('.sort-header');
+      let currentSortKey = '';
+      let sortAsc = true;
+
+      sortHeaders.forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.getAttribute('data-sort');
+          if (currentSortKey === key) {
+            sortAsc = !sortAsc;
+          } else {
+            currentSortKey = key;
+            sortAsc = true;
+          }
+
+          // Update indicators
+          sortHeaders.forEach(h => {
+            const ind = h.querySelector('.sort-indicator');
+            if (ind) ind.textContent = '↕';
+          });
+          const indicator = th.querySelector('.sort-indicator');
+          if (indicator) indicator.textContent = sortAsc ? '↑' : '↓';
+
+          const tbody = document.querySelector('#character-ledger-view tbody');
+          if (!tbody) return;
+
+          const rowsArray = Array.from(characterRows);
+          rowsArray.sort((a, b) => {
+            let valA = a.getAttribute(`data-${key}`) || '';
+            let valB = b.getAttribute(`data-${key}`) || '';
+
+            if (key === 'rarity') {
+              const numA = parseInt(valA, 10) || 0;
+              const numB = parseInt(valB, 10) || 0;
+              return sortAsc ? numA - numB : numB - numA;
+            }
+
+            return sortAsc
+              ? valA.localeCompare(valB)
+              : valB.localeCompare(valA);
+          });
+
+          rowsArray.forEach(row => tbody.appendChild(row));
         });
       });
     });

@@ -1,0 +1,88 @@
+---
+interface Props {
+  item: any;
+}
+
+const { item } = Astro.props;
+const data = item.data;
+const isYouTube = data.type === 'youtube';
+const videoId = isYouTube ? data.id : null;
+const thumbnailSrc = data.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null);
+---
+
+<div id={`media-${item.id}`} class="slate-card p-4 hover:border-gold/50 transition-all duration-300 media-card flex flex-col justify-between" data-category={data.category} data-id={item.id}>
+  <div>
+    <div class="relative mb-3 aspect-video bg-obsidian border border-hairline overflow-hidden rounded-none">
+      {isYouTube && videoId ? (
+        <div class="video-slot w-full h-full" data-video-id={videoId}>
+          <button
+            type="button"
+            class="video-thumb group relative block w-full h-full bg-obsidian cursor-pointer"
+            aria-label={`Play video: ${data.title}`}
+          >
+            {thumbnailSrc && (
+              <img
+                src={thumbnailSrc}
+                alt={data.title}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            )}
+            <span class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+              <span class="w-12 h-12 rounded-none bg-black/90 border border-gold/60 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                <svg class="w-5 h-5 text-gold ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </span>
+          </button>
+          <template class="video-iframe-template">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
+              title={data.title}
+              class="w-full h-full"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </template>
+        </div>
+      ) : (
+        data.thumbnail ? (
+          <img
+            src={data.thumbnail}
+            alt={data.title}
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        ) : (
+          <div class="w-full h-full flex items-center justify-center bg-obsidian p-2 text-center">
+            <div class="typographic-plate">
+              <div class="catalog-id font-mono text-[10px]">{item.id}</div>
+              <div class="character-name font-serif text-xs">{data.title}</div>
+            </div>
+          </div>
+        )
+      )}
+    </div>
+
+    <div class="flex items-start justify-between gap-2 mb-1.5">
+      <h3 class="text-sm font-serif font-bold text-white line-clamp-2">{data.title}</h3>
+      <span class="text-[10px] uppercase px-1.5 py-0.5 font-mono bg-obsidian text-gold border border-hairline shrink-0">{data.category}</span>
+    </div>
+    <p class="text-xs text-muted mb-4 line-clamp-2 leading-relaxed">{data.description}</p>
+  </div>
+
+  <div class="pt-3 border-t border-hairline flex items-center justify-between text-[11px]">
+    <span class="text-muted font-mono">{data.creator}</span>
+    <a
+      href={data.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-brass hover:underline font-mono uppercase tracking-wider"
+    >
+      Watch &rarr;
+    </a>
+  </div>
+</div>

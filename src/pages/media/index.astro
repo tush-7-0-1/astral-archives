@@ -1,23 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
-
-interface MediaItem {
-  id: string;
-  data: {
-    id: string;
-    title: string;
-    category: string;
-    type: string;
-    url: string;
-    thumbnail?: string;
-    description: string;
-    creator: string;
-    date?: string;
-    duration?: string;
-    canonStatus: string;
-  };
-}
+import MediaCard from '../../components/MediaCard.astro';
 
 let media = [];
 try {
@@ -25,138 +9,302 @@ try {
 } catch (e) {
   media = [];
 }
+
+const confirmedMedia = (media as any[]).filter(m => m.data.canonStatus === 'confirmed');
+
+// Extract unique categories dynamically
+const categories = Array.from(new Set(confirmedMedia.map(m => m.data.category))).sort();
 ---
 
 <MainLayout title="Media Archive">
-  <section class="py-20 px-4 max-w-7xl mx-auto">
-    <nav class="text-sm text-slate-500 mb-8">
-      <a href="/" class="hover:text-gold transition-colors">Home</a>
-      <span class="mx-2">›</span>
-      <a href="/media" class="hover:text-gold transition-colors">Media Archive</a>
+  <section class="py-12 px-6 lg:px-12 max-w-7xl mx-auto">
+    <!-- Breadcrumb -->
+    <nav class="text-xs font-mono text-muted mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-brass transition-colors">HOME</a>
+      <span>/</span>
+      <span class="text-ink">MEDIA ARCHIVE</span>
     </nav>
 
-    <div class="mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Media Archive</h1>
-      <p class="text-slate-400 max-w-3xl">A comprehensive collection of official music, videos, artwork, and other media from the Honkai: Star Rail universe.</p>
+    <div class="mb-10 pb-6 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <div class="font-mono text-xs text-brass uppercase tracking-widest mb-2">[DB_REGISTRY // MEDIA]</div>
+        <h1 class="text-4xl md:text-5xl font-serif font-bold text-ink">Media Archive</h1>
+        <p class="text-sm text-muted mt-2 max-w-2xl">
+          Official trailers, animated shorts, music transmissions, and archival artwork from across the cosmos.
+        </p>
+      </div>
+
+      <!-- View Toggle & Live Counter -->
+      <div class="flex items-center gap-4">
+        <div id="media-live-counter" class="font-mono text-xs text-brass bg-surface px-3 py-2 border border-hairline">
+          SHOWING {confirmedMedia.length} / {confirmedMedia.length}
+        </div>
+        <div class="flex border border-hairline bg-surface">
+          <button id="btn-media-grid" type="button" class="px-3 py-2 text-xs font-mono uppercase bg-obsidian text-brass border-r border-hairline transition-colors">
+            [ GRID ]
+          </button>
+          <button id="btn-media-ledger" type="button" class="px-3 py-2 text-xs font-mono uppercase text-muted hover:text-ink transition-colors">
+            [ LEDGER ]
+          </button>
+        </div>
+      </div>
     </div>
 
-    {!media || media.length === 0 ? (
-      <div class="text-center py-20">
-        <div class="text-slate-500 text-lg mb-4">No media entries available yet.</div>
-        <p class="text-slate-400 text-sm">The media archive is being populated with official content.</p>
+    <!-- Live Category Filter Buttons -->
+    <div class="mb-10 p-4 border border-hairline bg-surface flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          class="media-filter-btn px-3 py-1.5 font-mono text-xs uppercase bg-obsidian text-brass border border-brass transition-all"
+          data-category="all"
+        >
+          All Categories ({confirmedMedia.length})
+        </button>
+        {categories.map(cat => {
+          const count = confirmedMedia.filter(m => m.data.category === cat).length;
+          return (
+            <button
+              type="button"
+              class="media-filter-btn px-3 py-1.5 font-mono text-xs uppercase bg-obsidian text-muted border border-hairline hover:border-brass hover:text-ink transition-all"
+              data-category={cat}
+            >
+              {cat} ({count})
+            </button>
+          );
+        })}
+      </div>
+      <button id="reset-media-filters" type="button" class="font-mono text-xs text-muted hover:text-brass transition-colors uppercase">
+        [ Reset Filter ]
+      </button>
+    </div>
+
+    {!confirmedMedia || confirmedMedia.length === 0 ? (
+      <div class="text-center py-24 border border-hairline bg-surface">
+        <div class="font-mono text-xs text-muted mb-2">[NO_MEDIA_FOUND]</div>
+        <p class="text-sm text-ink font-serif">The media archive is currently empty.</p>
       </div>
     ) : (
-      <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {(media as MediaItem[])
-          .filter((item: MediaItem) => item.data.canonStatus === 'confirmed')
-          .map((item: MediaItem) => {
-            const isYouTube = item.data.type === 'youtube';
-            const videoId = isYouTube ? item.data.id : null;
-            const thumbnailSrc = item.data.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null);
+      <>
+        <!-- Grid View Container -->
+        <div id="media-grid-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {confirmedMedia.map((item: any) => (
+            <MediaCard item={item} />
+          ))}
+        </div>
 
-            return (
-              <div class="slate-card rounded-xl p-4 hover:shadow-2xl hover:border-gold/50 transition-all duration-300 media-card" data-category={item.data.category}>
-                <div class="relative mb-3">
-                  {isYouTube && videoId ? (
-                    <div class="video-slot" data-video-id={videoId}>
-                      <button
-                        type="button"
-                        class="video-thumb group relative block w-full aspect-video rounded-lg overflow-hidden bg-slate-900 cursor-pointer"
-                        aria-label={`Play video: ${item.data.title}`}
-                      >
-                        {thumbnailSrc && (
-                          <img
-                            src={thumbnailSrc}
-                            alt={item.data.title}
-                            loading="lazy"
-                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        )}
-                        <span class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                          <span class="w-14 h-14 rounded-full bg-black/80 border border-gold/60 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
-                            <svg class="w-6 h-6 text-gold ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-                              <path d="M8 5v14l11-7z" />
-                            </svg>
-                          </span>
-                        </span>
-                      </button>
-                      <template class="video-iframe-template">
-                        <iframe
-                          src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
-                          title={item.data.title}
-                          class="w-full aspect-video rounded-lg"
-                          frameborder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          referrerpolicy="strict-origin-when-cross-origin"
-                          allowfullscreen
-                        ></iframe>
-                      </template>
-                    </div>
-                  ) : (
-                    item.data.thumbnail ? (
-                      <img
-                        src={item.data.thumbnail}
-                        alt={item.data.title}
-                        loading="lazy"
-                        class="w-full aspect-video rounded-lg object-cover"
-                      />
-                    ) : (
-                      <div class="w-full aspect-video rounded-lg bg-slate-800/60 flex items-center justify-center">
-                        <div class="typographic-plate">
-                          <div class="catalog-id">{item.id}</div>
-                          <div class="character-name">{item.data.title}</div>
-                        </div>
-                      </div>
-                    )
-                  )}
-                </div>
-                <h3 class="text-lg font-serif font-bold text-white mb-2 line-clamp-2">
-                  {item.data.title}
-                </h3>
-                <p class="text-xs text-amber-400 mb-2 font-semibold">{item.data.category}</p>
-                <p class="text-slate-300 text-xs mb-3 line-clamp-3">{item.data.description}</p>
-                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/60">
-                  <span class="text-[10px] text-slate-400 mono-badge">{item.data.creator}</span>
-                  {item.data.date && (
-                    <>
-                      <span class="text-[10px] text-gold">·</span>
-                      <span class="text-[10px] text-slate-400 mono-badge">{item.data.date}</span>
-                    </>
-                  )}
-                  {item.data.duration && (
-                    <>
-                      <span class="text-[10px] text-gold">·</span>
-                      <span class="text-[10px] text-slate-400 mono-badge">{item.data.duration}</span>
-                    </>
-                  )}
-                </div>
-                <a
-                  href={item.data.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="block mt-3 text-xs text-gold hover:underline text-center"
-                >
-                  View on YouTube →
-                </a>
-              </div>
-            );
-          })}
-      </div>
+        <!-- Ledger View Container (Hidden by default) -->
+        <div id="media-ledger-view" class="hidden overflow-x-auto border border-hairline bg-surface">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline font-mono text-xs text-brass uppercase">
+                <th class="p-3 cursor-pointer hover:bg-obsidian transition-colors sort-header" data-sort="title">
+                  Title <span class="sort-indicator">↕</span>
+                </th>
+                <th class="p-3 cursor-pointer hover:bg-obsidian transition-colors sort-header" data-sort="category">
+                  Category <span class="sort-indicator">↕</span>
+                </th>
+                <th class="p-3 cursor-pointer hover:bg-obsidian transition-colors sort-header" data-sort="creator">
+                  Creator <span class="sort-indicator">↕</span>
+                </th>
+                <th class="p-3 text-right">Watch</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline font-mono text-xs">
+              {confirmedMedia.map((item: any) => {
+                const data = item.data;
+                return (
+                  <tr
+                    class="media-row hover:bg-obsidian transition-colors"
+                    data-category={data.category}
+                    data-title={data.title}
+                    data-creator={data.creator}
+                    data-id={item.id}
+                  >
+                    <td class="p-3 font-serif font-bold text-ink text-sm flex items-center gap-2">
+                      <span class="text-brass font-mono text-xs">[{item.id}]</span>
+                      <span>{data.title}</span>
+                    </td>
+                    <td class="p-3 text-muted">{data.category}</td>
+                    <td class="p-3 text-muted">{data.creator}</td>
+                    <td class="p-3 text-right">
+                      <a href={data.url} target="_blank" rel="noopener noreferrer" class="text-brass hover:underline uppercase">
+                        Link &rarr;
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </>
     )}
-  </section>
-</MainLayout>
 
-<script>
-  function initVideoSlots() {
-    document.querySelectorAll<HTMLElement>('.video-slot').forEach((slot) => {
-      const thumb = slot.querySelector<HTMLButtonElement>('.video-thumb');
-      const template = slot.querySelector<HTMLTemplateElement>('.video-iframe-template');
-      if (!thumb || !template) return;
-      thumb.addEventListener('click', () => {
-        const iframeNode = template.content.cloneNode(true);
-        slot.replaceChildren(iframeNode);
-      }, { once: true });
+    <!-- Empty State -->
+    <div id="media-empty-state" class="hidden py-24 text-center border border-hairline bg-surface mt-6">
+      <div class="font-mono text-xs text-muted mb-2">[NO_RECORDS_FOUND]</div>
+      <p class="text-sm text-ink font-serif">No media records match the selected category filter.</p>
+    </div>
+  </section>
+
+  <script>
+    function initVideoSlots() {
+      document.querySelectorAll<HTMLElement>('.video-slot').forEach((slot) => {
+        const thumb = slot.querySelector<HTMLButtonElement>('.video-thumb');
+        const template = slot.querySelector<HTMLTemplateElement>('.video-iframe-template');
+        if (!thumb || !template) return;
+        thumb.addEventListener('click', () => {
+          const iframeNode = template.content.cloneNode(true);
+          slot.replaceChildren(iframeNode);
+        }, { once: true });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initVideoSlots();
+
+      const btnGrid = document.getElementById('btn-media-grid');
+      const btnLedger = document.getElementById('btn-media-ledger');
+      const gridView = document.getElementById('media-grid-view');
+      const ledgerView = document.getElementById('media-ledger-view');
+
+      const filterBtns = document.querySelectorAll('.media-filter-btn');
+      const resetBtn = document.getElementById('reset-media-filters');
+      const liveCounter = document.getElementById('media-live-counter');
+      const emptyState = document.getElementById('media-empty-state');
+
+      const mediaCards = document.querySelectorAll('.media-card');
+      const mediaRows = document.querySelectorAll('.media-row');
+      const totalCount = mediaCards.length;
+
+      let activeCategory = 'all';
+
+      // View Toggle
+      btnGrid?.addEventListener('click', () => {
+        gridView?.classList.remove('hidden');
+        ledgerView?.classList.add('hidden');
+        btnGrid.className = 'px-3 py-2 text-xs font-mono uppercase bg-obsidian text-brass border-r border-hairline transition-colors';
+        btnLedger!.className = 'px-3 py-2 text-xs font-mono uppercase text-muted hover:text-ink transition-colors';
+      });
+
+      btnLedger?.addEventListener('click', () => {
+        ledgerView?.classList.remove('hidden');
+        gridView?.classList.add('hidden');
+        btnLedger.className = 'px-3 py-2 text-xs font-mono uppercase bg-obsidian text-brass transition-colors';
+        btnGrid!.className = 'px-3 py-2 text-xs font-mono uppercase text-muted hover:text-ink border-r border-hairline transition-colors';
+      });
+
+      // Filter Logic
+      function filterMedia(category: string) {
+        activeCategory = category;
+        let visibleCount = 0;
+
+        filterBtns.forEach(btn => {
+          if (btn.getAttribute('data-category') === category) {
+            btn.className = 'media-filter-btn px-3 py-1.5 font-mono text-xs uppercase bg-obsidian text-brass border border-brass transition-all';
+          } else {
+            btn.className = 'media-filter-btn px-3 py-1.5 font-mono text-xs uppercase bg-obsidian text-muted border border-hairline hover:border-brass hover:text-ink transition-all';
+          }
+        });
+
+        mediaCards.forEach((card, idx) => {
+          const cCat = card.getAttribute('data-category');
+          const row = mediaRows[idx] as HTMLElement;
+
+          if (category === 'all' || cCat === category) {
+            card.classList.remove('hidden');
+            if (row) row.style.display = '';
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+            if (row) row.style.display = 'none';
+          }
+        });
+
+        if (liveCounter) {
+          liveCounter.textContent = `SHOWING ${visibleCount} / ${totalCount}`;
+        }
+
+        if (emptyState) {
+          if (visibleCount === 0) {
+            emptyState.classList.remove('hidden');
+          } else {
+            emptyState.classList.add('hidden');
+          }
+        }
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-category') || 'all';
+          filterMedia(cat);
+        });
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        filterMedia('all');
+      });
+
+      // Hash Check (#VIDEO_ID)
+      const hash = window.location.hash.replace('#', '');
+      if (hash) {
+        // Ensure Grid View is active
+        gridView?.classList.remove('hidden');
+        ledgerView?.classList.add('hidden');
+        if (btnGrid) btnGrid.className = 'px-3 py-2 text-xs font-mono uppercase bg-obsidian text-brass border-r border-hairline transition-colors';
+        if (btnLedger) btnLedger.className = 'px-3 py-2 text-xs font-mono uppercase text-muted hover:text-ink transition-colors';
+
+        // Find card by id
+        const targetCard = document.getElementById(`media-${hash}`);
+        if (targetCard) {
+          setTimeout(() => {
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetCard.classList.add('border-brass', 'ring-2', 'ring-brass/50');
+            setTimeout(() => {
+              targetCard.classList.remove('ring-2', 'ring-brass/50');
+            }, 2500);
+          }, 100);
+        }
+      }
+
+      // Sorting for Ledger Table
+      const sortHeaders = document.querySelectorAll('.sort-header');
+      let currentSortKey = '';
+      let sortAsc = true;
+
+      sortHeaders.forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.getAttribute('data-sort');
+          if (currentSortKey === key) {
+            sortAsc = !sortAsc;
+          } else {
+            currentSortKey = key;
+            sortAsc = true;
+          }
+
+          sortHeaders.forEach(h => {
+            const ind = h.querySelector('.sort-indicator');
+            if (ind) ind.textContent = '↕';
+          });
+          const indicator = th.querySelector('.sort-indicator');
+          if (indicator) indicator.textContent = sortAsc ? '↑' : '↓';
+
+          const tbody = document.querySelector('#media-ledger-view tbody');
+          if (!tbody) return;
+
+          const rowsArray = Array.from(mediaRows);
+          rowsArray.sort((a, b) => {
+            let valA = a.getAttribute(`data-${key}`) || '';
+            let valB = b.getAttribute(`data-${key}`) || '';
+
+            return sortAsc
+              ? valA.localeCompare(valB)
+              : valB.localeCompare(valA);
+          });
+
+          rowsArray.forEach(row => tbody.appendChild(row));
+        });
+      });
     });
-  }
-  initVideoSlots();
-</script>
+  </script>
+</MainLayout>

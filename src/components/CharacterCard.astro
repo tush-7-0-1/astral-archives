@@ -1,0 +1,35 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+interface Props {
+  character: any;
+}
+
+const { character } = Astro.props;
+const data = character.data;
+---
+
+<a href={`/characters/${character.id}`} class="block slate-card p-4 group hover:border-gold/50 transition-all duration-300 character-card" data-element={data.element} data-path={data.path} data-faction={data.faction}>
+  <div class="flex flex-col items-center text-center">
+    <div class="w-24 h-36 bg-slate-900 border border-hairline flex items-center justify-center mb-3 overflow-hidden">
+      {data.image ? (
+        <img src={data.image} alt={data.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+      ) : existsSync(resolve('public/images/characters', `${character.id}.png`)) ? (
+        <img src={`/images/characters/${character.id}.png`} alt={data.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+      ) : (
+        <div class="typographic-plate items-center justify-center p-2">
+          <div class="catalog-id text-[10px]">{character.id}</div>
+          <div class="character-name text-xs font-serif">{data.name}</div>
+        </div>
+      )}
+    </div>
+    <h3 class="text-sm font-serif font-bold text-white group-hover:text-gold transition-colors mb-1 line-clamp-1">{data.name}</h3>
+    <p class="text-[11px] text-muted mb-2 line-clamp-1">{data.title}</p>
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-[10px] uppercase px-1.5 py-0.5 bg-obsidian text-gold border border-hairline font-mono">{data.element}</span>
+      <span class="text-xs text-amber-400 font-medium">{'★'.repeat(data.rarity)}</span>
+    </div>
+    <span class="text-[10px] text-muted mono-badge font-mono truncate max-w-full">{data.path}</span>
+  </div>
+</a>
