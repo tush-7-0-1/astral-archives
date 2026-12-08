@@ -2,357 +2,636 @@
 import { getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
 
-interface GraphProps {
-  relationships: any[];
-}
-
 const relationships = await getCollection('relationships');
+
+interface RelationshipEntry {
+  id: string;
+  title: string;
+  type: 'relationship-group' | 'standalone';
+  nodes: Array<{
+    id: string;
+    label: string;
+    type: 'aeon' | 'character' | 'world' | 'faction';
+    image?: string;
+  }>;
+  edges: Array<{
+    source: string;
+    target: string;
+    strength: number;
+    relationship: string;
+    description: string;
+  }>;
+  canonical?: boolean;
+  tags?: string[];
+}
 ---
 
 <MainLayout title="Relationships Explorer">
   <section class="py-20 px-4 max-w-7xl mx-auto">
-    <nav class="text-sm text-slate-500 mb-8">
-      <a href="/" class="hover:text-gold transition-colors">Home</a>
+    <nav class="text-sm text-muted mb-8 font-mono">
+      <a href="/" class="hover:text-brass transition-colors">ARC // HOME</a>
       <span class="mx-2">›</span>
-      <a href="/relationships" class="hover:text-gold transition-colors">Relationships</a>
+      <span class="text-brass">RELATIONSHIPS</span>
     </nav>
 
     <div class="mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Relationships Explorer</h1>
-      <p class="text-slate-400 max-w-3xl">Visualize the interconnected relationships between Aeons, Characters, Worlds, and Factions in the Honkai: Star Rail universe.</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-ink mb-6 font-newsreader">Relationship Explorer</h1>
+      <p class="text-muted max-w-3xl">Visualize the interconnected relationships between Aeons, Characters, Worlds, and Factions in the Honkai: Star Rail universe. Data derived from canonical relationship entries.</p>
     </div>
 
-    <!-- Graph Controls -->
-    <div class="slate-card p-4 rounded-xl mb-6 flex flex-wrap items-center gap-4">
-      <div class="flex items-center gap-2">
-        <button
-          id="all-btn"
-          data-mode="all"
-          class="px-3 py-1.5 rounded-lg slate-card text-xs font-semibold transition-all duration-200 hover:border-gold/60"
-        >
-          All Relationships
-        </button>
-        <button
-          id="aeons-btn"
-          data-mode="aeons"
-          class="px-3 py-1.5 rounded-lg slate-card text-xs font-semibold transition-all duration-200 hover:border-gold/60"
-        >
-          Aeons & Characters
-        </button>
-        <button
-          id="worlds-btn"
-          data-mode="worlds"
-          class="px-3 py-1.5 rounded-lg slate-card text-xs font-semibold transition-all duration-200 hover:border-gold/60"
-        >
-          Worlds & Characters
-        </button>
-        <button
-          id="factions-btn"
-          data-mode="factions"
-          class="px-3 py-1.5 rounded-lg slate-card text-xs font-semibold transition-all duration-200 hover:border-gold/60"
-        >
-          Factions & Characters
-        </button>
-      </div>
-      <div class="flex items-center gap-2 text-xs text-slate-400">
-        <span class="w-2 h-2 rounded-full bg-gold"></span>
-        <span>Active connections</span>
-      </div>
+    <!-- View Toggle -->
+    <div class="flex items-center gap-4 mb-6 font-mono text-sm">
+      <span class="text-muted">VIEW:</span>
+      <button id="view-graph" class="view-btn px-4 py-2 border border-hairline bg-surface hover:bg-obsidian hover:border-brass transition-colors rounded-sm" data-view="graph">Graph</button>
+      <button id="view-list" class="view-btn px-4 py-2 border border-hairline bg-obsidian hover:bg-surface hover:border-brass transition-colors rounded-sm" data-view="list">List</button>
     </div>
+<!-- Graph View -->
+    <div id="graph-view">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4 items-start" id="graph-container">
+        <!-- Cytoscape Graph Container -->
+        <div id="cy-container" class="w-full h-[700px] bg-surface border border-hairline rounded-sm overflow-hidden relative">
+          <!-- Graph Controls -->
+          <div class="absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 font-mono text-xs">
+              <button id="mode-all" class="mode-btn px-3 py-1.5 border border-hairline bg-surface text-muted hover:border-brass hover:text-ink transition-colors rounded-sm" data-mode="all">All</button>
+              <button id="mode-aeons" class="mode-btn px-3 py-1.5 border border-hairline bg-obsidian text-muted hover:border-brass hover:text-ink transition-colors rounded-sm" data-mode="aeons">Aeons</button>
+              <button id="mode-worlds" class="mode-btn px-3 py-1.5 border border-hairline bg-obsidian text-muted hover:border-brass hover:text-ink transition-colors rounded-sm" data-mode="worlds">Worlds</button>
+              <button id="mode-factions" class="mode-btn px-3 py-1.5 border border-hairline bg-obsidian text-muted hover:border-brass hover:text-ink transition-colors rounded-sm" data-mode="factions">Factions</button>
+              <button id="mode-characters" class="mode-btn px-3 py-1.5 border border-hairline bg-obsidian text-muted hover:border-brass hover:text-ink transition-colors rounded-sm" data-mode="characters">Characters</button>
+            </div>
+          </div>
 
-    <!-- Cytoscape Graph Container -->
-    <div id="cy-container" class="relative w-full h-[700px] rounded-2xl slate-card overflow-hidden">
-      <div id="graph" class="w-full h-full"></div>
+          <div id="graph" class="w-full h-full"></div>
 
-      <!-- Loading State -->
-      <div id="loading" class="absolute inset-0 flex items-center justify-center bg-slate-900/50">
-        <div class="text-center">
-          <div class="w-12 h-12 rounded-full border-2 border-gold/30 border-t-gold animate-spin mx-auto mb-4"></div>
-          <p class="text-slate-400 text-sm">Loading relationship graph...</p>
+          <!-- Loading State -->
+          <div id="loading" class="absolute inset-0 flex items-center justify-center bg-surface/80 z-10">
+            <div class="text-center">
+              <div class="w-10 h-10 border-2 border-hairline border-t-brass animate-spin mx-auto mb-4 rounded-none"></div>
+              <p class="text-muted text-sm font-mono">Loading relationship graph...</p>
+            </div>
+          </div>
+
+          <!-- Reset View Button -->
+          <button id="reset-view" class="absolute top-4 right-4 z-10 px-3 py-1.5 border border-hairline bg-surface text-muted hover:border-brass hover:text-brass transition-colors rounded-sm font-mono text-xs" title="Reset Layout">
+            Reset View
+          </button>
+
+          <!-- Legend -->
+          <div id="legend" class="absolute bottom-4 right-4 z-10 bg-surface/95 border border-hairline rounded-sm p-4 max-w-xs font-mono text-xs">
+            <div class="text-muted mb-3 font-bold">Node Types</div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rotate-45 bg-[#0d0d0f] border border-[#c8a96e]"></div>
+                <span class="text-muted">Aeon</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-[#0d0d0f] border border-[#969188]"></div>
+                <span class="text-muted">Character</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-sm bg-[#0d0d0f] border border-[#76b7c2]"></div>
+                <span class="text-muted">World</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 bg-[#0d0d0f] border border-[#ebe8e0]"></div>
+                <span class="text-muted">Faction</span>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Reset Layout Button -->
-      <button id="reset-btn" class="absolute top-4 right-4 slate-card rounded-full p-2 text-xs text-gold hover:bg-gold/10 transition-colors" title="Reset Layout">
-        Reset
-      </button>
-
-      <!-- Legend -->
-      <div id="legend" class="absolute bottom-4 right-4 slate-card rounded-xl p-4 max-w-xs">
-        <div class="text-xs text-slate-400 mb-3 font-semibold">Node Types</div>
-        <div class="space-y-2">
-          <div class="flex items-center gap-2">
-            <div class="w-3 h-3 rounded-full bg-amber-500"></div>
-            <span class="text-xs text-slate-300">Aeon</span>
+        <!-- Side Dossier Panel -->
+        <aside id="dossier" class="bg-surface border border-hairline rounded-sm lg:sticky lg:top-24 max-h-[700px] overflow-y-auto lg:block lg:translate-x-0">
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-6">
+              <h2 id="dossier-title" class="text-lg font-bold text-ink font-newsreader">Select a Node</h2>
+              <button id="dossier-close" class="hidden text-muted hover:text-ink text-2xl leading-none">&times;</button>
+            </div>
+            <div id="dossier-content" class="space-y-4 text-sm text-muted">
+              <p class="text-center py-8 text-muted">Click a node in the graph to view its connections and metadata.</p>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="w-3 h-3 rounded-lg bg-blue-500"></div>
-            <span class="text-xs text-slate-300">Character</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <div class="w-3 h-3 rounded-md bg-green-500"></div>
-            <span class="text-xs text-slate-300">World</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <div class="w-3 h-3 rounded-sm bg-purple-500"></div>
-            <span class="text-xs text-slate-300">Faction</span>
-          </div>
-        </div>
-        <div class="mt-3 pt-3 border-t border-slate-800 text-xs text-slate-400">
-          Edge thickness = relationship strength
-        </div>
+        </aside>
       </div>
     </div>
 
-    <!-- Relationship Details Modal -->
-    <div id="modal" class="fixed inset-0 bg-black/60 flex items-center justify-center hidden z-50">
-      <div class="slate-card rounded-2xl p-6 max-w-md w-full mx-4">
-        <div class="flex justify-between items-start mb-4">
-          <h3 id="modal-title" class="text-xl font-serif font-bold text-white"></h3>
-          <button id="modal-close" class="text-slate-400 hover:text-white text-2xl">&times;</button>
-        </div>
-        <div id="modal-content" class="text-slate-300 text-sm space-y-3"></div>
+    <!-- List View (Mobile Fallback) -->
+    <div id="list-view" class="hidden">
+      <div class="space-y-4 font-mono text-sm">
+        {relationships.map((rel: any) => {
+          const data = rel.data as RelationshipEntry;
+          return (
+            <details class="bg-surface border border-hairline rounded-sm overflow-hidden group">
+              <summary class="p-4 cursor-pointer font-bold text-ink hover:bg-obsidian transition-colors flex items-center justify-between">
+                <span>{data.title}</span>
+                <span class="text-xs text-muted uppercase tracking-wide">{data.type}</span>
+              </summary>
+              <div class="p-4 border-t border-hairline space-y-4">
+                <div>
+                  <h4 class="text-brass mb-2 text-xs uppercase tracking-wide">Nodes</h4>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {data.nodes.map((node: any) => {
+                      const t = String(node.type || '').toLowerCase();
+                      const dotColor =
+                        t === 'aeon'
+                          ? 'bg-[#c8a96e]'
+                          : t === 'world'
+                            ? 'bg-[#76b7c2]'
+                            : t === 'faction'
+                              ? 'bg-[#ebe8e0]'
+                              : 'bg-[#969188]';
+                      return (
+                        <li class="flex items-center gap-3 px-3 py-2 bg-obsidian border border-hairline rounded-sm">
+                          <span class={`w-2 h-2 rounded-none ${dotColor}`}></span>
+                          <span class="text-ink font-mono">{node.label}</span>
+                          <span class="text-xs text-muted ml-auto">{t}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-brass mb-2 text-xs uppercase tracking-wide">Connections</h4>
+                  <ul class="space-y-2">
+                    {data.edges.map((edge: any) => (
+                      <li class="p-3 bg-obsidian border border-hairline rounded-sm">
+                        <div class="flex items-center justify-between mb-1">
+                          <span class="text-ink font-mono">
+                            {edge.source} <span class="text-muted mx-2">→</span> {edge.target}
+                          </span>
+                          <span class="text-xs text-brass">{edge.relationship}</span>
+                        </div>
+                        <div class="text-xs text-muted mt-1">{edge.description}</div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </details>
+          );
+        })}
       </div>
     </div>
-
   </section>
+  <script
+  id="relationships-data"
+  type="application/json"
+  set:html={JSON.stringify(relationships).replace(/</g, '\\u003c')}
+/>
 
-  <script define:vars={{ relationships }}>
-    const loadingEl = document.getElementById('loading');
-    const modalEl = document.getElementById('modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalContent = document.getElementById('modal-content');
-    const modalClose = document.getElementById('modal-close');
+<script>
+  import cytoscape from 'cytoscape';
+  const relationships = JSON.parse(
+    document.getElementById('relationships-data')?.textContent || '[]'
+  );
+    // Parse relationship data
+    const relationshipData = relationships.map((r: any) => r.data);
 
-    // Relationship data
-    const relationshipData = relationships;
+    // Build all nodes and edges from all relationship entries
+    const allNodes = new Map();
+    const allEdges = [];
 
-    // Build graph elements based on mode
-    function buildElements(mode) {
-      let filteredData;
+    relationshipData.forEach((data) => {
+      data.nodes.forEach((node) => {
+        if (!allNodes.has(node.id)) {
+          allNodes.set(node.id, {
+            id: node.id,
+            label: node.label,
+            type: node.type,
+            image: node.image || null,
+            entryIds: []
+          });
+        }
+        allNodes.get(node.id).entryIds.push(data.id);
+      });
+
+      data.edges.forEach((edge) => {
+        allEdges.push({
+          source: edge.source,
+          target: edge.target,
+          strength: edge.strength,
+          relationship: edge.relationship,
+          description: edge.description,
+          entryId: data.id,
+          entryTitle: data.title
+        });
+      });
+    });
+
+    // Filter functions
+    
+    function filterElements(mode) {
+      const nodes = Array.from(allNodes.values());
+      const edges = allEdges; // swap if your edge array has a different name
 
       if (mode === 'all') {
-        filteredData = relationshipData;
-      } else {
-        filteredData = relationshipData.filter(function(r) {
-          const id = r.id;
-          return id.includes(mode);
-        });
+        return { nodes, edges };
       }
 
-      const nodesSet = new Map();
-      const edges = [];
+      const targetType = {
+        aeons: 'aeon',
+        worlds: 'world',
+        factions: 'faction',
+        characters: 'character',
+      }[mode];
 
-      filteredData.forEach(function(data) {
-        data.nodes.forEach(function(node) {
-          if (!nodesSet.has(node.id)) {
-            nodesSet.set(node.id, {
-              data: {
-                id: node.id,
-                label: node.label,
-                type: node.type,
-                image: node.image || null,
-                strength: 0.5
-              },
-              classes: node.type
-            });
-          }
-        });
+      const filteredNodes = nodes.filter(
+        (n) => String(n.type || '').toLowerCase() === targetType
+      );
+      const allowed = new Set(filteredNodes.map((n) => n.id));
+      const filteredEdges = edges.filter(
+        (e) => allowed.has(e.source) && allowed.has(e.target)
+      );
 
-        data.edges.forEach(function(edge) {
-          edges.push({
-            data: {
-              id: edge.source + '-' + edge.target,
-              source: edge.source,
-              target: edge.target,
-              strength: edge.strength,
-              relationship: edge.relationship,
-              description: edge.description
-            }
-          });
-        });
-      });
-
-      return { nodes: Array.from(nodesSet.values()), edges };
+      return { nodes: filteredNodes, edges: filteredEdges };
     }
 
-    // Initialize graph
+    function buildCytoscapeElements(mode) {
+      const { nodes, edges } = filterElements(mode);
+
+      const cyNodes = nodes.map((node) => {
+        const nodeType = String(node.type || '').toLowerCase();
+        return {
+          data: {
+            id: node.id,
+            label: node.label,
+            type: nodeType,
+            image: node.image,
+            entryIds: node.entryIds
+          },
+          classes: nodeType
+        };
+      });
+
+      const cyEdges = edges.map((edge, index) => ({
+        data: {
+          id: `${edge.source}-${edge.target}-${index}`,
+          source: edge.source,
+          target: edge.target,
+          strength: edge.strength,
+          relationship: edge.relationship,
+          description: edge.description,
+          entryId: edge.entryId,
+          entryTitle: edge.entryTitle
+        }
+      }));
+
+      return [...cyNodes, ...cyEdges];
+    }
+    
+
+    // Resolve entity page URL from node type + id
+    function resolveEntityUrl(nodeId, nodeType) {
+      const routes = {
+        aeon: '/aeons/' + nodeId + '/',
+        character: '/characters/' + nodeId + '/',
+        world: '/worlds/' + nodeId + '/',
+        faction: '/factions/' + nodeId + '/'
+      };
+      return routes[nodeType] || '#';
+    }
+
+    // Initialize Cytoscape
     let cy;
+    let selectedNodeId = null;
 
     function initGraph() {
-      const stylesheet = cytoscape.stylesheet()
-        .selector('node')
-        .style({
-          'background-color': '#1e293b',
-          'border-width': 2,
-          'border-color': '#334155',
-          'color': '#f8fafc',
-          'text-valign': 'center',
-          'text-halign': 'center',
-          'font-family': 'Inter, sans-serif',
-          'font-size': 12,
-          'label': 'data(label)',
-          'padding-width': 10,
-          'padding-height': 6,
-          'min-width': 40,
-          'min-height': 40,
-          'width': 'mapData(data(strength), 0, 1, 40, 80)',
-          'height': 'mapData(data(strength), 0, 1, 40, 80)',
-          'shape': 'ellipse',
-        })
-        .selector('node.aeon')
-        .style({
-          'shape': 'circle',
-          'background-color': '#eab308',
-          'border-color': '#ca8a04',
-          'color': '#1e293b',
-          'text-face': 'Inter sans-serif',
-          'font-weight': 'bold',
-        })
-        .selector('node.character')
-        .style({
-          'shape': 'round-rectangle',
-          'background-color': '#3b82f6',
-          'border-color': '#2563eb',
-          'color': '#f8fafc',
-        })
-        .selector('node.world')
-        .style({
-          'shape': 'rectangle',
-          'background-color': '#22c55e',
-          'border-color': '#16a34a',
-          'color': '#f8fafc',
-        })
-        .selector('node.faction')
-        .style({
-          'shape': 'diamond',
-          'background-color': '#a855f7',
-          'border-color': '#9333ea',
-          'color': '#f8fafc',
-        })
-        .selector('edge')
-        .style({
-          'width': 'mapData(strength, 0, 1, 1, 4)',
-          'curve-style': 'bezier',
-          'target-arrow-shape': 'arrow',
-          'target-arrow-color': '#94a3b8',
-          'line-color': '#94a3b8',
-          'target-line-color': '#94a3b8',
-          'font-size': 10,
-          'label': 'data(relationship)',
-          'text-rotation': 'autorotate',
-          'text-halign': 'center',
-          'text-valign': 'bottom',
-          'color': '#94a3b8',
-        })
-        .selector('node[label != ""]')
-        .style({
-          'label': 'data(label)',
-          'text-wrap': 'ellipsis',
-          'text-max-width': '120px',
-        })
-        .selector('edge[strength >= 0.75]')
-        .style({
-          'line-color': '#eab308',
-          'target-line-color': '#eab308',
-        })
-        .selector('edge[strength >= 0.5]')
-        .style({
-          'line-color': '#fbbf24',
-          'target-line-color': '#fbbf24',
-        });
-
+      
       cy = cytoscape({
         container: document.getElementById('graph'),
-        elements: buildElements('all'),
-        style: stylesheet,
+        minZoom: 0.4,
+        maxZoom: 1.4,
+        elements: buildCytoscapeElements('all'),
+        style: [
+        {
+          selector: 'node',
+          style: {
+            'background-color': '#0d0d0f',
+            'border-width': 1.5,
+            'border-color': '#969188',
+            width: 24,
+            height: 24,
+            shape: 'ellipse',
+            label: 'data(label)',
+            color: '#ebe8e0',
+            'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            'font-size': 11,
+            'text-valign': 'bottom',
+            'text-halign': 'center',
+            'text-margin-y': 8,
+            'text-wrap': 'wrap',
+            'text-max-width': '110px'
+          }
+        },
+        {
+          selector: 'node[type = "aeon"]',
+          style: { shape: 'diamond', width: 30, height: 30, 'border-color': '#c8a96e' }
+        },
+        {
+          selector: 'node[type = "world"]',
+          style: { shape: 'hexagon', width: 28, height: 28, 'border-color': '#76b7c2' }
+        },
+        {
+          selector: 'node[type = "faction"]',
+          style: { shape: 'rectangle', width: 26, height: 26, 'border-color': '#ebe8e0' }
+        },
+        {
+          selector: 'edge',
+          style: {
+            'curve-style': 'bezier',
+            'line-color': '#3a3640',
+            width: 1.25,
+            'target-arrow-shape': 'triangle',
+            'target-arrow-color': '#3a3640',
+            'arrow-scale': 0.7,
+            label: ''
+          }
+        },
+        { selector: '.dimmed', style: { opacity: 0.16 } },
+        {
+          selector: 'node.active',
+          style: { 'background-color': '#151417', 'border-color': '#c8a96e', 'border-width': 2 }
+        },
+        {
+          selector: 'edge.active',
+          style: {
+            'line-color': '#c8a96e',
+            'target-arrow-color': '#c8a96e',
+            width: 2,
+            label: 'data(relationship)',
+            color: '#c8a96e',
+            'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            'font-size': 10,
+            'text-background-color': '#151417',
+            'text-background-opacity': 1,
+            'text-background-padding': '3px',
+            'text-rotation': 'autorotate'
+          }
+        }
+      ],
+      layout: {
+        name: 'cose',
+        animate: true,
+        nodeDimensionsIncludeLabels: true,
+        padding: 48,
+        nodeRepulsion: () => 18000,
+        idealEdgeLength: () => 140,
+        edgeElasticity: () => 80
+      }
       });
 
+      // Node tap - show dossier
       cy.on('tap', 'node', function(evt) {
         const node = evt.target;
-        openModal(node.data());
+        selectNode(node.id());
       });
 
+      // Edge tap - highlight connection
       cy.on('tap', 'edge', function(evt) {
         const edge = evt.target;
-        openModal({
-          id: edge.data('source') + '-' + edge.data('target'),
-          relationship: edge.data('relationship'),
-          description: edge.data('description'),
-          strength: edge.data('strength'),
-          source: edge.data('source'),
-          target: edge.data('target')
-        });
+        highlightEdge(edge.id());
+      });
+
+      // Background tap - reset
+      cy.on('tap', function(evt) {
+        if (evt.target === cy) {
+          resetSelection();
+        }
+      });
+
+      // Ready
+      cy.on('layoutready', function() {
+        document.getElementById('loading').classList.add('hidden');
       });
     }
 
-    function openModal(data) {
-      if (data.type) {
-        modalTitle.textContent = data.label;
-        modalContent.innerHTML =
-          '<div class="flex items-center gap-3">' +
-          '<span class="text-xs text-slate-400 mono-badge">' + data.id + '</span>' +
-          '<span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-gold border border-gold/30">' + data.type + '</span>' +
-          '</div>' +
-          (data.image ? '<div class="text-xs text-slate-500">Image: ' + data.image + '</div>' : '');
-      } else {
-        modalTitle.textContent = data.relationship;
-        modalContent.innerHTML =
-          '<div class="text-slate-300">' + data.description + '</div>' +
-          '<div class="flex justify-between items-center pt-2 border-t border-slate-800">' +
-          '<div class="text-xs text-slate-400">Strength: ' + Math.round(data.strength * 100) + '%</div>' +
-          '<div class="text-xs text-gold">' + data.source + ' &rarr; ' + data.target + '</div>' +
-          '</div>';
-      }
-      modalEl.classList.remove('hidden');
+   function selectNode(nodeId) {
+      selectedNodeId = nodeId;
+      const node = cy.getElementById(nodeId);
+
+      // Highlight connected edges and neighbor nodes
+      cy.elements().removeClass('active dimmed');
+
+      const connectedEdges = node.connectedEdges();
+      const neighborNodes = connectedEdges.connectedNodes();
+
+      connectedEdges.addClass('active');
+      neighborNodes.addClass('active');
+      node.addClass('active');
+
+      // Dim unrelated
+      cy.nodes().not(node).not(neighborNodes).addClass('dimmed');
+      cy.edges().not(connectedEdges).addClass('dimmed');
+
+      // Update dossier
+      updateDossier(node.data());
     }
 
-    function closeModal() {
-      modalEl.classList.add('hidden');
+    function highlightEdge(edgeId) {
+      const edge = cy.getElementById(edgeId);
+      const source = edge.source();
+      const target = edge.target();
+
+      cy.elements().removeClass('active dimmed');
+
+      edge.addClass('active');
+      source.addClass('active');
+      target.addClass('active');
+
+      cy.nodes().not(source).not(target).addClass('dimmed');
+      cy.edges().not(edge).addClass('dimmed');
+
+      updateDossier(edge.data());
     }
+
+    function resetSelection() {
+      selectedNodeId = null;
+      cy.elements().removeClass('active dimmed');
+      updateDossier(null);
+    }
+
+    function updateDossier(data) {
+      const contentEl = document.getElementById('dossier-content');
+      const titleEl = document.getElementById('dossier-title');
+
+      if (!data) {
+        titleEl.textContent = 'Select a Node';
+        contentEl.innerHTML = '<p class="text-center py-8 text-muted">Click a node in the graph to view its connections and metadata.</p>';
+        return;
+      }
+
+      if (data.type) {
+        // Node selected
+        const nodeData = data;
+        const connectedEdges = allEdges.filter(e => e.source === nodeData.id || e.target === nodeData.id);
+
+        titleEl.textContent = nodeData.label;
+
+        let html = `
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs text-muted font-mono">${nodeData.id}</span>
+            <span class="text-xs px-2 py-0.5 border border-hairline rounded-sm text-brass uppercase">${nodeData.type}</span>
+          </div>
+        `;
+
+        if (nodeData.image) {
+          html += `<div class="mb-4"><img src="${nodeData.image}" alt="${nodeData.label}" onerror="this.parentElement.remove()" class="w-full h-40 object-cover rounded-sm border border-hairline"></div>`;
+        }
+
+        if (connectedEdges.length > 0) {
+          html += `
+            <div class="border-t border-hairline pt-4">
+              <h4 class="text-brass text-xs uppercase tracking-wide mb-3">Connections (${connectedEdges.length})</h4>
+              <ul class="space-y-3 max-h-60 overflow-y-auto">
+          `;
+
+          connectedEdges.forEach(edge => {
+            const otherId = edge.source === nodeData.id ? edge.target : edge.source;
+            const otherNode = allNodes.get(otherId);
+            const direction = edge.source === nodeData.id ? '→' : '←';
+
+            if (otherNode) {
+              const otherUrl = resolveEntityUrl(otherNode.id, otherNode.type);
+              html += `
+                <li class="p-3 bg-obsidian border border-hairline rounded-sm">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-ink font-mono text-xs">${nodeData.id} <span class="text-muted mx-1">${direction}</span> <a href="${otherUrl}" class="hover:text-brass transition-colors">${otherId}</a></span>
+                    <span class="text-xs text-brass">${Math.round(edge.strength * 100)}%</span>
+                  </div>
+                  <div class="text-xs text-muted">${edge.relationship}</div>
+                  <div class="text-xs text-muted mt-1 line-clamp-2">${edge.description}</div>
+                </li>
+              `;
+            }
+          });
+
+          html += '</ul></div>';
+        }
+
+        const entityUrl = resolveEntityUrl(nodeData.id, nodeData.type);
+        if (entityUrl !== '#') {
+          html += `
+            <div class="mt-4 pt-4 border-t border-hairline">
+              <a href="${entityUrl}" class="inline-flex items-center gap-2 text-sm text-brass hover:text-ink transition-colors font-mono">
+                View ${nodeData.type.charAt(0).toUpperCase() + nodeData.type.slice(1)} Page →
+              </a>
+            </div>
+          `;
+        }
+
+        contentEl.innerHTML = html;
+      } else {
+        // Edge selected
+        titleEl.textContent = data.relationship || 'Connection';
+
+        const sourceNode = allNodes.get(data.source);
+        const targetNode = allNodes.get(data.target);
+        const sourceUrl = sourceNode ? resolveEntityUrl(sourceNode.id, sourceNode.type) : '#';
+        const targetUrl = targetNode ? resolveEntityUrl(targetNode.id, targetNode.type) : '#';
+        const strengthLabel = typeof data.strength === 'number' ? `${Math.round(data.strength * 100)}%` : '—';
+        const descriptionHtml = data.description ? `<div class="text-muted">${data.description}</div>` : '';
+        const entryHtml = data.entryTitle
+          ? `<div class="pt-3 border-t border-hairline"><span class="text-xs text-muted font-mono">Entry: ${data.entryTitle}</span></div>`
+          : '';
+
+        contentEl.innerHTML = `
+          <div class="space-y-3">
+            ${descriptionHtml}
+            <div class="pt-3 border-t border-hairline grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <span class="text-muted">Strength</span>
+                <div class="text-brass font-mono">${strengthLabel}</div>
+              </div>
+              <div>
+                <span class="text-muted">Relationship</span>
+                <div class="text-ink font-mono">${data.relationship || '—'}</div>
+              </div>
+              <div>
+                <span class="text-muted">Source</span>
+                <div class="text-ink font-mono"><a href="${sourceUrl}" class="hover:text-brass transition-colors">${data.source}</a></div>
+              </div>
+              <div>
+                <span class="text-muted">Target</span>
+                <div class="text-ink font-mono"><a href="${targetUrl}" class="hover:text-brass transition-colors">${data.target}</a></div>
+              </div>
+            </div>
+            ${entryHtml}
+          </div>
+        `;
+      }
+    }
+
+    const coseLayout = {
+      name: 'cose',
+      animate: true,
+      animationDuration: 250,
+      nodeDimensionsIncludeLabels: true,
+      padding: 48,
+      nodeRepulsion: () => 18000,
+      idealEdgeLength: () => 140,
+      edgeElasticity: () => 80
+    };
 
     function filterGraph(mode) {
-      const elements = buildElements(mode);
+      const elements = buildCytoscapeElements(mode);
 
       cy.elements().remove();
       cy.add(elements);
 
+      // Update active button
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('bg-surface', 'border-brass', 'text-ink');
+        btn.classList.add('bg-obsidian', 'border-hairline', 'text-muted');
+      });
       const activeBtn = document.querySelector('[data-mode="' + mode + '"]');
-      document.querySelectorAll('[data-mode]').forEach(function(btn) {
-        btn.classList.remove('bg-gold/20');
-      });
-      activeBtn.classList.add('bg-gold/20');
-    }
-
-    document.querySelectorAll('[data-mode]').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const mode = btn.getAttribute('data-mode');
-        filterGraph(mode);
-      });
-    });
-
-    // Set initial active button
-    document.getElementById('all-btn').classList.add('bg-gold/20');
-
-    modalClose.addEventListener('click', closeModal);
-    modalEl.addEventListener('click', function(e) {
-      if (e.target === modalEl) {
-        closeModal();
+      if (activeBtn) {
+        activeBtn.classList.add('bg-surface', 'border-brass', 'text-ink');
+        activeBtn.classList.remove('bg-obsidian', 'border-hairline', 'text-muted');
       }
-    });
 
-    const resetBtn = document.getElementById('reset-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function() {
-        cy.layout({ name: 'cose', animate: true, animationDuration: 1000 });
-      });
+      // Reset selection
+      resetSelection();
+
+      // Re-run layout
+      cy.layout(coseLayout).run();
     }
 
-    loadingEl.classList.add('hidden');
+    // View toggle
+    document.getElementById('view-graph').addEventListener('click', function() {
+      document.getElementById('view-graph').classList.add('bg-surface', 'border-brass', 'text-ink');
+      document.getElementById('view-graph').classList.remove('bg-obsidian', 'border-hairline', 'text-muted');
+      document.getElementById('view-list').classList.add('bg-obsidian', 'border-hairline', 'text-muted');
+      document.getElementById('view-list').classList.remove('bg-surface', 'border-brass', 'text-ink');
+      document.getElementById('graph-view').classList.remove('hidden');
+      document.getElementById('list-view').classList.add('hidden');
+      if (cy) cy.resize();
+    });
+
+    document.getElementById('view-list').addEventListener('click', function() {
+      document.getElementById('view-list').classList.add('bg-surface', 'border-brass', 'text-ink');
+      document.getElementById('view-list').classList.remove('bg-obsidian', 'border-hairline', 'text-muted');
+      document.getElementById('view-graph').classList.add('bg-obsidian', 'border-hairline', 'text-muted');
+      document.getElementById('view-graph').classList.remove('bg-surface', 'border-brass', 'text-ink');
+      document.getElementById('list-view').classList.remove('hidden');
+      document.getElementById('graph-view').classList.add('hidden');
+    });
+
+    // Mode buttons
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterGraph(this.dataset.mode);
+      });
+    });
+
+    // Reset view
+    document.getElementById('reset-view').addEventListener('click', function() {
+      resetSelection();
+      cy.layout(coseLayout).run();
+    });
+
+    // Initialize
     initGraph();
-    cy.layout({ name: 'cose', animate: true, animationDuration: 1000 });
   </script>
 
   <!-- Cytoscape.js CDN -->
-  <script src="https://unpkg.com/cytoscape@3.30.0/dist/cytoscape.min.js"></script>
 </MainLayout>

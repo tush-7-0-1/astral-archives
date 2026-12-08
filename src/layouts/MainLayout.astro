@@ -28,28 +28,29 @@ import '../styles/global.css';
 <body class="antialiased bg-obsidian text-ink min-h-screen">
   <!-- Astral Express Data Bank Navigation -->
   <header class="fixed top-0 z-50 w-full">
-    <nav class="flex items-center px-6 lg:px-12 py-3 border-b-hairline border-color-hairline bg-obsidian">
+    <nav class="flex items-center px-6 lg:px-12 py-3 border-b-hairline border-hairline bg-obsidian">
       <!-- Catalog Tag -->
-      <div class="text-xs text-color-brass font-mono text-mono mr-6">
+      <div class="text-xs text-brass font-mono font-mono mr-6">
         ARC // DATA BANK
       </div>
 
       <!-- Nav Links -->
       <div class="flex items-center space-x-6 text-sm text-ink">
-        <a href="/" class="hover:text-color-brass transition-colors">Home</a>
-        <a href="/characters" class="hover:text-color-brass transition-colors">Characters</a>
-        <a href="/aeons" class="hover:text-color-brass transition-colors">Aeons</a>
-        <a href="/worlds" class="hover:text-color-brass transition-colors">Worlds</a>
-        <a href="/factions" class="hover:text-color-brass transition-colors">Factions</a>
-        <a href="/timeline" class="hover:text-color-brass transition-colors">Timeline</a>
-        <a href="/media" class="hover:text-color-brass transition-colors">Media</a>
+        <a href="/" class="hover:text-brass transition-colors">Home</a>
+        <a href="/characters" class="hover:text-brass transition-colors">Characters</a>
+        <a href="/aeons" class="hover:text-brass transition-colors">Aeons</a>
+        <a href="/worlds" class="hover:text-brass transition-colors">Worlds</a>
+        <a href="/factions" class="hover:text-brass transition-colors">Factions</a>
+        <a href="/timeline" class="hover:text-brass transition-colors">Timeline</a>
+        <a href="/relationships" class="hover:text-brass transition-colors">Relationships</a>
+        <a href="/media" class="hover:text-brass transition-colors">Media</a>
       </div>
 
       <!-- Hairline Separator -->
-      <div class="w-px h-6 bg-color-hairline mx-6"></div>
+      <div class="w-px h-6 bg-hairline mx-6"></div>
 
       <!-- Search Trigger -->
-      <button id="search-trigger" class="text-xs text-color-muted hover:text-ink transition-colors font-mono text-mono" type="button">
+      <button id="search-trigger" class="text-xs text-muted hover:text-ink transition-colors font-mono font-mono" type="button">
         [Ctrl K] Search
       </button>
     </nav>
@@ -59,7 +60,7 @@ import '../styles/global.css';
   <dialog id="search-palette" class="search-palette">
     <div class="search-dialog">
       <div class="search-input-wrapper">
-        <span class="text-xs text-color-muted font-mono mr-3">Ctrl+K</span>
+        <span class="text-xs text-muted font-mono mr-3">Ctrl+K</span>
         <input
           id="search-input"
           class="search-input"
@@ -68,7 +69,7 @@ import '../styles/global.css';
           autocomplete="off"
           aria-label="Search"
         />
-        <span class="text-xs text-color-muted font-mono ml-auto" id="search-count">0</span>
+        <span class="text-xs text-muted font-mono ml-auto" id="search-count">0</span>
       </div>
       <div class="search-results" id="search-results"></div>
     </div>
@@ -80,22 +81,22 @@ import '../styles/global.css';
   </main>
 
   <!-- Footer -->
-  <footer class="bg-black/30 border-t-hairline border-color-hairline py-12 mt-24">
+  <footer class="bg-black/30 border-t-hairline border-hairline py-12 mt-24">
     <div class="max-w-7xl mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Logo & Description -->
         <div>
           <div class="flex items-center gap-3 mb-4">
             <div class="w-8 h-8 flex items-center justify-center">
-              <svg class="w-5 h-5 text-color-brass" viewBox="0 0 24 24" fill="currentColor">
+              <svg class="w-5 h-5 text-brass" viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none" />
               </svg>
             </div>
             <span class="text-lg font-bold text-ink">
-              <span class="text-color-brass">Astral</span> Archives
+              <span class="text-brass">Astral</span> Archives
             </span>
           </div>
-          <p class="text-color-muted text-sm">
+          <p class="text-muted text-sm">
             An interstellar encyclopedia exploring the cosmos of Honkai: Star Rail.
             This is a fan project, not affiliated with HoYoverse or miHoYo.
           </p>
@@ -103,28 +104,28 @@ import '../styles/global.css';
 
         <!-- Quick Links -->
         <div>
-          <h3 class="font-bold text-ink mb-4 text-sm text-mono">Explore</h3>
+          <h3 class="font-bold text-ink mb-4 text-sm font-mono">Explore</h3>
           <ul class="space-y-3 text-sm">
-            <li><a href="/characters" class="text-color-muted hover:text-ink transition-colors">Characters</a></li>
-            <li><a href="/aeons" class="text-color-muted hover:text-ink transition-colors">Aeons</a></li>
-            <li><a href="/worlds" class="text-color-muted hover:text-ink transition-colors">Worlds</a></li>
-            <li><a href="/factions" class="text-color-muted hover:text-ink transition-colors">Factions</a></li>
-            <li><a href="/timeline" class="text-color-muted hover:text-ink transition-colors">Timeline</a></li>
-            <li><a href="/media" class="text-color-muted hover:text-ink transition-colors">Media Archive</a></li>
-            <li><a href="/relationships" class="text-color-muted hover:text-ink transition-colors">Relationship Explorer</a></li>
+            <li><a href="/characters" class="text-muted hover:text-ink transition-colors">Characters</a></li>
+            <li><a href="/aeons" class="text-muted hover:text-ink transition-colors">Aeons</a></li>
+            <li><a href="/worlds" class="text-muted hover:text-ink transition-colors">Worlds</a></li>
+            <li><a href="/factions" class="text-muted hover:text-ink transition-colors">Factions</a></li>
+            <li><a href="/timeline" class="text-muted hover:text-ink transition-colors">Timeline</a></li>
+            <li><a href="/media" class="text-muted hover:text-ink transition-colors">Media Archive</a></li>
+            <li><a href="/relationships" class="text-muted hover:text-ink transition-colors">Relationship Explorer</a></li>
           </ul>
         </div>
 
         <!-- Sources -->
         <div>
-          <h3 class="font-bold text-ink mb-4 text-sm text-mono">Sources</h3>
+          <h3 class="font-bold text-ink mb-4 text-sm font-mono">Sources</h3>
           <ul class="space-y-3 text-sm">
-            <li><a href="https://starrail.hoyoverse.com" class="text-color-muted hover:text-ink transition-colors" target="_blank">Official Website</a></li>
+            <li><a href="https://starrail.hoyoverse.com" class="text-muted hover:text-ink transition-colors" target="_blank">Official Website</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="mt-12 pt-8 border-t-hairline border-color-hairline text-center text-xs text-color-muted">
+      <div class="mt-12 pt-8 border-t-hairline border-hairline text-center text-xs text-muted">
         <p>&copy; 2024 Astral Archives. Fan project. All game content is property of HoYoverse.</p>
       </div>
     </div>

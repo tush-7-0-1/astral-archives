@@ -2,45 +2,125 @@
 import { getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
 
-interface TimelineProps {
-  events: any[];
-}
-
 const events = await getCollection('timeline');
 ---
 
 <MainLayout title="Timeline">
   <section class="py-20 px-4 max-w-7xl mx-auto">
-    <nav class="text-sm text-slate-500 mb-8">
-      <a href="/" class="hover:text-gold transition-colors">Home</a>
+    <nav class="text-sm text-color-muted mb-8 font-mono">
+      <a href="/" class="hover:text-color-brass transition-colors">ARC // HOME</a>
       <span class="mx-2">›</span>
-      <a href="/timeline" class="hover:text-gold transition-colors">Timeline</a>
+      <span class="text-color-brass">TIMELINE</span>
     </nav>
 
     <div class="mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Chronological Timeline</h1>
-      <p class="text-slate-400 max-w-3xl">A chronological archive of important events in the Honkai: Star Rail universe, including historical events, Aeon-related occurrences, and major conflicts.</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-ink mb-6 font-newsreader">Chronological Timeline</h1>
+      <p class="text-color-muted max-w-3xl">A chronological archive of important events in the Honkai: Star Rail universe, including historical events, Aeon-related occurrences, and major conflicts.</p>
     </div>
 
-    <div class="space-y-6">
+    <!-- Era Filter -->
+    <div class="mb-8 flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2" id="era-filters">
+        <button
+          id="filter-all"
+          data-era="all"
+          class="filter-btn px-4 py-2 border border-color-hairline bg-surface text-color-muted hover:border-color-brass hover:text-ink transition-colors rounded-sm font-mono text-sm active:border-color-brass active:text-ink active:bg-obsidian"
+        >
+          All Eras
+        </button>
+      </div>
+      <div class="flex items-center gap-2 ml-auto font-mono text-xs text-color-muted">
+        <span id="showing-counter" class="text-color-brass">SHOWING 0 / 0</span>
+      </div>
+      <button
+        id="reset-filters"
+        class="px-4 py-2 border border-color-hairline bg-obsidian text-color-muted hover:border-color-brass hover:text-color-brass transition-colors rounded-sm font-mono text-sm"
+      >
+        Reset
+      </button>
+    </div>
+
+    <div class="space-y-6" id="timeline-container">
       {events
         .filter((e: any) => e.data.canonStatus === 'confirmed')
         .sort((a: any, b: any) => a.data.era.localeCompare(b.data.era))
         .map((event: any) => (
-        <div class="slate-card p-6 rounded-xl hover:border-gold/60 transition-all duration-300">
+        <article
+          class="timeline-entry bg-surface border border-color-hairline rounded-sm p-6 hover:border-color-brass transition-colors"
+          data-era={event.data.era}
+        >
           <div class="flex items-start gap-4">
-            <div class="flex-shrink-0 text-xs font-bold text-gold bg-amber-950/40 px-3 py-2 rounded-full border border-gold/30">
+            <div class="flex-shrink-0 px-3 py-1.5 text-xs font-bold text-color-brass bg-obsidian border border-color-hairline rounded-sm font-mono whitespace-nowrap">
               {event.data.era}
             </div>
             <div class="flex-grow">
-              <h3 class="text-xl font-serif font-bold text-white hover:text-gold transition-colors mb-2">{event.data.title}</h3>
-              <p class="text-slate-300 mb-3">{event.data.description}</p>
-              <p class="text-xs text-amber-400 mb-3 font-semibold">{event.data.significance}</p>
-              <a href={`/timeline/${event.id}`} class="text-xs text-gold hover:underline">Read more →</a>
+              <h3 class="text-xl font-bold text-ink mb-2 font-newsreader">{event.data.title}</h3>
+              <p class="text-color-muted mb-3">{event.data.description}</p>
+              <p class="text-xs text-color-brass mb-3 font-semibold">{event.data.significance}</p>
+              <a href={`/timeline/${event.id}/`} class="text-xs text-color-brass hover:text-ink transition-colors font-mono underline underline-offset-2">Read more →</a>
             </div>
           </div>
-        </div>
+        </article>
         ))}
     </div>
   </section>
+
+  <script>
+    // Collect unique eras from timeline entries
+    const entries = document.querySelectorAll('.timeline-entry');
+    const eras = [...new Set(Array.from(entries).map(e => e.dataset.era))].sort();
+
+    // Create era filter buttons
+    const filterContainer = document.getElementById('era-filters');
+    eras.forEach(era => {
+      const btn = document.createElement('button');
+      btn.dataset.era = era;
+      btn.className = 'filter-btn px-4 py-2 border border-color-hairline bg-obsidian text-color-muted hover:border-color-brass hover:text-ink transition-colors rounded-sm font-mono text-sm';
+      btn.textContent = era;
+      filterContainer.appendChild(btn);
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const counter = document.getElementById('showing-counter');
+    const resetBtn = document.getElementById('reset-filters');
+
+    function updateCounter(visible, total) {
+      counter.textContent = `SHOWING ${visible} / ${total}`;
+    }
+
+    function filterByEra(era) {
+      let visible = 0;
+      entries.forEach(entry => {
+        const match = era === 'all' || entry.dataset.era === era;
+        entry.style.display = match ? 'flex' : 'none';
+        if (match) visible++;
+      });
+      updateCounter(visible, entries.length);
+    }
+
+    function setActiveBtn(btn) {
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-surface', 'border-color-brass', 'text-ink', 'active:border-color-brass', 'active:text-ink', 'active:bg-obsidian');
+        b.classList.add('bg-obsidian', 'border-color-hairline', 'text-color-muted');
+      });
+      btn.classList.add('bg-surface', 'border-color-brass', 'text-ink');
+      btn.classList.remove('bg-obsidian', 'border-color-hairline', 'text-color-muted');
+    }
+
+    // Event listeners
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterByEra(this.dataset.era);
+        setActiveBtn(this);
+      });
+    });
+
+    resetBtn.addEventListener('click', function() {
+      filterByEra('all');
+      setActiveBtn(document.getElementById('filter-all'));
+    });
+
+    // Initial counter
+    updateCounter(entries.length, entries.length);
+  </script>
 </MainLayout>
