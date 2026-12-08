@@ -9,24 +9,25 @@ canonStatus: confirmed
 spoilerLevel: Moderate
 ---
 
-## Description
-
-Jarilo-VI was a prosperous world until the Stellaron invasion that brought eternal winter. The planet's climate shifted abruptly, plunging it into a frozen wasteland that preserved its civilization in isolation.
+Once a vibrant, thriving planet, Jarilo-VI was plunged into a centuries-long ice age known as the Eternal Freeze. Only a single fortified city-state—**Belobog**—survived the catastrophe, sustained by subterranean Geomarrow and the resolve of the Preservation.
 
 ## The Eternal Freeze
 
-The planet's ecosystem was dramatically altered when a Stellaron's power merged with the planet's climate regulation system, causing an irreversible plunge in temperature. This event trapped the inhabitants within the protective mechanisms of Belobog city.
+Roughly 700 years ago, the Antimatter Legion invaded Jarilo-VI. In a desperate bid to save the world, the first Supreme Guardian, **Alisa Rand**, appealed to a Stellaron. Its power drove off the Legion, but at a devastating cost: an endless blizzard swallowed the planet, burying everything outside Belobog's walls in ice and Fragmentum corrosion.
 
-## The Guardian System
+## Belobog & The Architects
 
-To survive the harsh conditions, Jarilo-VI developed sophisticated automated defense systems led by the Supreme Guardian, who maintains the planet's atmospheric and climatic stability.
+Guided by the Path of Preservation (Qlipoth), the Architects built Belobog around a massive heating network powered by **Geomarrow**. Over the centuries, the city split sharply into two worlds: the **Overworld** (the Administrative District, Qlipoth Fort, and the Silvermane Guards) and the **Underworld** (mining settlements like Boulder Town, sealed off for a decade before the Trailblazer's arrival).
 
 ## Political Structure
 
-- **Belobog**: The governing authority and city-state of Jarilo-VI
-- **The Guardians**: Automated defense systems under the Supreme Guardian
+- **Supreme Guardian**: The highest civic and military leader of Belobog, governing from Qlipoth Fort.
+- **Silvermane Guards**: Belobog's standing army, tasked with defending the Overworld from Fragmentum monsters.
+- **Wildfire**: A grassroots militia maintaining order and protecting residents in the Underworld.
 
 ## Notable Figures
 
-- **Crown Prince Bronya**: Leader of Belobog
-- **Seele**: The mysterious figure who orchestrated the Stellaron's influence on the planet
+- **Bronya Rand**: Adopted heir to Cocolia who succeeded her as the new Supreme Guardian and reopened the link between the Overworld and Underworld.
+- **Cocolia Rand**: Former Supreme Guardian corrupted by the Stellaron's whispers, stopped by the Astral Express and Bronya before she could doom the city.
+- **Seele**: A fierce mainstay of Wildfire from the Underworld who fought alongside Bronya to bridge the divide between both sides of Belobog.
+- **Alisa Rand**: The first Supreme Guardian of Belobog, remembered for repelling the Antimatter Legion at the start of the Eternal Freeze.

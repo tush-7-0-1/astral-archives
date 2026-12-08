@@ -1,31 +1,31 @@
 ---
 id: penacony
 name: Penacony
-title: The Dreamscape Paradise
+title: The Planet of Festivities
 faction: The Family
 worldType: Planet
-overview: A luxury resort world where guests dive into the Oneiric Dreamscape to experience infinite revelry, governed by the Harmony under Xipe.
+overview: A former IPC frontier prison turned Dreamscape resort in the Asdana system, hosted by The Family under Xipe the Harmony.
 canonStatus: confirmed
 spoilerLevel: Moderate
 ---
 
-## Description
-
-Penacony was originally an IPC prison planet before being transformed into a luxury resort world. Guests can enter the Dreamscape through the Dreammaker to experience pleasures beyond normal reality.
+Once an IPC penal colony sitting inside dense memoria, Penacony broke free and reinvented itself as a gilded resort. Guests lie down in a **Dreampool** with a Dreamscape Pass to step into shared dream-cities where waking rules bend.
 
 ## The Dreamscape
 
-The Oneiric Dreamscape is a shared dream world created by the Harmony of Xipe. Within it, guests can experience whatever they desire, making it a paradise of sorts.
+Shaped out of Asdana's memoria and kept orderly by **The Family**, the Dreamscape splits into curated zones like the Golden Hour alongside older, sinking layers such as Dreamflux Reef. Whatever the brochures promise, it runs on tight surveillance and buried debts.
 
-## The Family of Hestia
+## The Family
 
-The governing body of Penacony, known as the Family of Hestia, maintains order within the Dreamscape while presenting itself as benevolent hosts.
+Penacony's branch of The Family isn't one monolith—it operates through five houses: **Oak**, **Iris**, **Alfalfa**, **Bloodhound**, and **Nightingale**. Publicly they preach Harmony; privately their agendas pull in different directions.
 
 ## The Trailblazer's Arrival
 
-The Trailblazer's journey to Penacony reveals deep conflicts between the Harmony's ideals and the harsh realities of their governance, along with the IPC's manipulation of the Dreamscape.
+Invited to the Charmony Festival, the Astral Express walks straight into the Watchmaker's legacy, IPC leverage, and **Sunday's** attempt to revive **Ena** the Order inside the dream.
 
 ## Notable Figures
 
-- **Robin**: A key member of the Family of Hestia
-- **Aventurine**: IPC executive manipulating events from within
+- **Robin**: Renowned Halovian singer aligned with The Family, pulled back to Penacony ahead of the Charmony Festival.
+- **Sunday**: Head of the Oak Family who tried to trade free will for a painless dream under the Order.
+- **Aventurine**: Senior Manager in the IPC's Strategic Investment Department and one of the Ten Stonehearts, sent to pry Penacony open.
+- **Mikhail Char Legwork**: Former Nameless known as the Watchmaker, whose legacy shaped modern Penacony.

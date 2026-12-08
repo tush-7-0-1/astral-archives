@@ -2,33 +2,31 @@
 id: astral-express
 name: Astral Express
 leader: Himeko
-description: Travelers of the stellar rail reviving the network left behind by Akivili the Trailblaze Aeon.
-ideology: Connecting isolated worlds and uniting the cosmos through the spirit of exploration and the Trailblaze pathways.
+description: A star train forged by Akivili, the Aeon of Trailblaze, revived by Himeko to reconnect isolated worlds across the Star Rail.
+ideology: Connecting isolated worlds and uniting the cosmos through exploration, curiosity, and the spirit of the Trailblaze.
 canonStatus: confirmed
 spoilerLevel: None
 ---
 
 ## Overview
 
-The Astral Express is a star train that operates along the Stellar Railway, a network of interstellar pathways established by Akivili, the Trailblaze Aeon. The Express serves as both transportation and a mobile community of travelers.
+The Astral Express is an interstellar train built by **Akivili**, the Aeon of Trailblaze, to travel along the Star Rail linking distant worlds. Its passengers, known as **the Nameless**, venture across the cosmos to reopen sealed routes and aid worlds threatened by Stellarons.
 
-## History
+## Revival
 
-When Akivili disappeared after the Great War, the Stellar Railway fell into disrepair. Himeko, a child with a dream of traveling the stars, discovered and repaired a damaged Express, setting it on its path to revival.
+Following Akivili's mysterious fall, the Star Rail fell into disrepair and the Express was eventually left stranded. Years later, **Himeko** discovered the damaged train, spent years repairing it, and restarted its journey across the galaxy as its Navigator.
 
 ## Mission
 
-The Express seeks to:
-- Restore the Stellar Railway network
-- Explore new worlds and civilizations
-- Protect the cosmos from threats both internal and external
+- Reconnect worlds severed by Stellarons and restore the Star Rail network
+- Explore uncharted civilizations while respecting local worlds
+- Aid planets facing Stellaron disasters
 
-## Leadership
+## Key Crew
 
-- **Himeko**: Founder and Navigator, the driving force behind the Express
-- **Trailblazer**: The central figure who guides the crew on their journey
-- **Welt Yang**: Mentor and tactical advisor
-
-## Crew Members
-
-The Express houses a diverse collection of individuals, each with their own stories and motivations, all united by the dream of exploring the cosmos.
+- **Pom-Pom**: The Express's strict, devoted Conductor who oversees operations and safety aboard the train.
+- **Himeko**: The Navigator who repaired the stranded Express and leads its voyages.
+- **Welt Yang**: A veteran guardian and mentor to the crew who wields the Star of Eden.
+- **Dan Heng**: The Express's quiet guard and caretaker of the Data Bank.
+- **March 7th**: Rescued from six-phased ice by the crew, traveling with the Express to uncover her lost past.
+- **Trailblazer**: Joined the Nameless on Herta Space Station while carrying a dormant Stellaron inside their body.

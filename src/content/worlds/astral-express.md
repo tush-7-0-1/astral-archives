@@ -1,29 +1,27 @@
 ---
 id: astral-express
 name: Astral Express
-title: The Stellar Railway
+title: The Trailblaze Star Train
 faction: Astral Express
 worldType: Vehicle
-overview: A legendary star train traversing the cosmos along the Trailblaze paths established by Akivili.
+overview: A legendary star train traversing the cosmos along the Star Rail laid by Akivili.
 canonStatus: confirmed
 spoilerLevel: None
 ---
 
-## Description
+Forged by **Akivili**, the Aeon of Trailblaze, the Astral Express travels along the Star Rail—tracks of Trailblaze energy linking distant worlds. It acts as both transport and home for **the Nameless**.
 
-The Astral Express is a massive star train that serves as the primary mode of interstellar travel for the Trailblazer. It runs on the Stellar Railway, a network of tracks that connect worlds across the universe.
+## How It Travels
 
-## The Cosmic Route Engine
+Rather than flying freely like an ordinary ship, the Express warps between star systems along the Star Rail. Blocked tracks, local crises, and Stellaron interference can stall a route until the crew clears the way forward.
 
-Powered by the Cosmic Route engine, the Express can travel instantaneously across vast distances, guided by the Trailblaze pathways that Akivili established long ago.
+## Key Areas
 
-## Key Locations
-
-- **The Parlor Car**: Where passengers gather for meals and conversation
-- **The Archives**: Contains historical records and information about worlds
-- **The Passage Car**: Accommodations for travelers
-- **The Engine Room**: Where the Cosmic Route engine is maintained
+- **Parlor Car**: The main common car where the crew gathers, checks route briefings, and listens to the phonograph.
+- **Data Bank**: The Express's archive of factions, worlds, Aeons, and phenomena, maintained by Dan Heng.
+- **Passenger Car**: Living quarters for the crew—including March 7th, Dan Heng, Himeko, Welt Yang, and the Trailblazer.
+- **Party Car**: A lounge car opened later in the voyage for downtime between stops.
 
 ## History
 
-Built by Akivili, the Trailblaze Aeon, the Express was left dormant after Akivili's disappearance during the Great War. It was later repaired and restored by Himeko, who became its Navigator.
+After Akivili's unexplained fall, the Star Rail deteriorated and the train ended up stranded. Years later, **Himeko** found the wreck, rebuilt it, and put it back on the rails alongside Conductor **Pom-Pom**.

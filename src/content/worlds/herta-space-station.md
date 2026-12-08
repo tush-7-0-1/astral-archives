@@ -4,26 +4,26 @@ name: Herta Space Station
 title: The Research Hub
 faction: Genius Society
 worldType: Space Station
-overview: A massive orbiting research station housing rare curios, stellar anomalies, and simulated universes, maintained by researchers of the Genius Society.
+overview: An orbital research facility funded by Genius Society #83 Herta to store Curios, contain anomalies, and run the Simulated Universe.
 canonStatus: confirmed
 spoilerLevel: None
 ---
 
-## Description
-
-The Herta Space Station is a sprawling orbital facility that serves as a center for scientific research and preservation of unusual phenomena. It was here that the Trailblazer first awoke.
+Built around **Herta's** collection of Curios and oddities, the station orbits The Blue as a working lab rather than a museum. Herta rarely bothers managing it herself; Lead Researcher **Asta** handles daily operations while **Arlan** runs Security.
 
 ## Key Facilities
 
-- **Curio Collection**: Houses various anomalous objects and stellar anomalies
-- **Research Labs**: Where scholars study the mysteries of the universe
-- **Security Center**: Managed by Herta and her security personnel
-- **Dining and Gathering Areas**: Where passengers and researchers interact
+- **Master Control Zone**: Command hub and docking concourse where visitors and staff coordinate.
+- **Storage Zone**: Vaults holding catalogued Curios—and, until the Antimatter Legion raid, a sealed Stellaron.
+- **Supply Zone**: Transit corridors, maintenance bays, and support rooms hit hard during the Legion assault.
+- **Seclusion Zone**: Restricted lower levels used for sensitive experiments, including Ruan Mei's life-science work.
 
 ## The Trailblazer's Awakening
 
-The Trailblazer's journey began on this station when they accidentally activated a Stellaron stored in one of Herta's exhibits. The encounter awakened their consciousness and triggered a chain of events leading to their joining of the Astral Express.
+During an Antimatter Legion attack, **Kafka** and **Silver Wolf** breached the station, pulled the stored Stellaron out of containment, and Kafka implanted it into the Trailblazer. That opening crisis is what tied the Trailblazer to the Astral Express.
 
 ## Notable Figures
 
-- **Herta**: Leading researcher of the Genius Society branch on this station
+- **Herta**: Genius Society member #83 and Emanator of Erudition; owner of the station and co-creator of the Simulated Universe.
+- **Asta**: Lead Researcher who keeps budgets, departments, and panicking staff intact.
+- **Arlan**: Head of the Security Department, stubborn about taking hits so nobody else has to.
