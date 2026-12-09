@@ -7,24 +7,24 @@ path: Destruction
 faction: Astral Express
 world: Herta Space Station
 rarity: 5
-introduction: Awakened aboard the Herta Space Station with a Stellaron embedded in their chest, Stelle joined the Astral Express crew to uncover the mysteries of the universe and the destiny written in the stars.
+introduction: Awakened on Herta Space Station with a Stellaron sealed inside them, now traveling the cosmos with the Astral Express.
 canonStatus: confirmed
 spoilerLevel: None
 ---
 
 ## Background
 
-The Trailblazer, referred to as Stelle in the narrative, is a Stellaron Host awakened within the Herta Space Station. The Stellaron within them contains fragments of Kafka's memories and data related to the Stellaron Hunters.
+Stelle is an artificial vessel created to safely house a Stellaron. Awakened aboard Herta Space Station with almost no memory of their past, they joined the Astral Express as a Nameless.
 
 ## History
 
-Previously linked to Kafka and the Stellaron Hunters before having her memories wiped or stored. Now traverses worlds on the Astral Express under Himeko's guidance, seeking to discover their own identity while exploring the cosmos.
+Prior to their memory wipe, the Trailblazer traveled alongside **Kafka** in accordance with Elio's script. Since boarding the Express, they have repeatedly drawn the gaze of different Aeons during major crises, unlocking new Paths along the way.
 
 ## Associated Worlds
 
-- **Herta Space Station**: Place of awakening
-- **Various Stellar Rail destinations**
+- **Herta Space Station**: Site of awakening.
+- **Jarilo-VI, Xianzhou Luofu, Penacony**: Major stops along the Express's route.
 
 ## Factions
 
-- **Astral Express**: Current affiliation
+- **Astral Express**: Nameless crew member.

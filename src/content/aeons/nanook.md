@@ -4,20 +4,20 @@ name: Nanook
 title: The Destruction
 path: Destruction
 status: Alive
-ideal: "To extinguish the chaotic, imperfect universe and create a new one that does not require destruction."
-description: Born from the ashes of the ancient universe, Nanook witnessed countless civilizations fall to their own flaws. The Destruction sees existence as a cycle of suffering and seeks to end it through annihilation and rebirth.
+ideal: "Existence is a mistake; reduce it to ashes."
+description: Aeon of Destruction and master of the Antimatter Legion, born from the ruin of Adlivun.
 canonStatus: confirmed
 spoilerLevel: Moderate
 ---
 
 ## Appearance
 
-Nanook manifests as a black sun with a halo of destructive energy. Their presence causes reality to destabilize and unravel.
+Nanook manifests as a scarred, dark-skinned humanoid figure with golden eyes and glowing wounds radiating golden blood and ruin.
+
+## Origin
+
+Nanook ascended from the wreckage of **Adlivun**, a world devastated by the Swarm Disaster and Emperor Rubert's Mechanical Empire. Out of that ruin emerged a conviction that existence itself is fundamentally flawed.
 
 ## The Antimatter Legion
 
-Nanook commands the Antimatter Legion, an army of void-born entities that spread across the cosmos leaving nothing but silence in their wake. They represent the antithesis of creation.
-
-## Ideology
-
-Where other Aeons embody concepts of creation or preservation, Nanook embodies the end. Their goal is to reset the universe by destroying its imperfections.
+Commanded by the **Lord Ravagers**, the Antimatter Legion sweeps across star systems to erase civilizations outright. Destruction seeks neither renewal nor rebirth—only the end.

@@ -4,20 +4,20 @@ name: Lan
 title: The Reignbow Arbiter
 path: The Hunt
 status: Alive
-ideal: "To extinguish the endless curse of Abundance, ending the Eternal Hunt."
-description: Also known as the Reignbow Arbiter, Lan is an immortal whose body burns like a blazing streak of light. Their body is perpetually encased in a protective armor that shields them from the mara.
+ideal: "Cut down the Abominations of Abundance, no matter the collateral cost."
+description: Aeon of The Hunt, revered by the Xianzhou Alliance as the Reignbow Arbiter—a relentless arrow aimed at Yaoshi's creations.
 canonStatus: confirmed
 spoilerLevel: Moderate
 ---
 
 ## Appearance
 
-Lan is a luminous, almost incandescent figure whose form constantly shifts and shimmers due to the intense heat within their body. They appear as a living bolt of lightning.
+Accounts describe Lan as a streaking, centaur-like silhouette of incandescent light and bowfire, moving across star systems like a living arrow.
 
 ## The Xianzhou Legacy
 
-Lan is the progenitor of the Xianzhou Alliance, having sent forth their disciples to create star-ships. They are worshipped as a deity by the Xianzhou peoples.
+After the Xianzhou fleets turned against the curse of immortality, Lan became their patron deity. The Alliance's Cloud Knights and Arbiter-Generals wage their crusade in alignment with the Reignbow Arbiter's Hunt.
 
 ## Philosophy
 
-Lan's entire existence is dedicated to the eradication of Yaoshi's Abundance and the mara that afflicts those who embrace it. Their hunt is eternal and unyielding.
+The Hunt values speed, precision, and the total eradication of its target above all else. Collateral damage rarely deters Lan—a reality even the Xianzhou must weigh whenever the Reignbow Arbiter intervenes directly.

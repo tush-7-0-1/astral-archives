@@ -1,34 +1,34 @@
 ---
 id: dan-heng
 name: Dan Heng
-title: Archivist of the Express
+title: Guard & Archivist of the Express
 element: Wind
 path: The Hunt
 faction: Astral Express / Xianzhou Luofu
 world: Xianzhou Luofu
 rarity: 4
-introduction: A cold and reserved young man who acts as the archivist of the Astral Express. Wields the Cloud-Piercer spear and carries a heavy burden from his past.
+introduction: Guard of the Astral Express and keeper of its Data Bank, carrying a past on the Xianzhou Luofu he prefers to leave buried.
 canonStatus: confirmed
 spoilerLevel: Heavy
 ---
 
 ## Background
 
-Dan Heng is the reincarnation of Dan Feng, the previous High Elder of the Vidyadhara. Dan Feng and his companion Bingyun committed historical crimes against the Xianzhou Luofu, leading to their punishment by the Abundance.
+Dan Heng is the Vidyadhara reincarnation of **Dan Feng**, former High Elder of the Xianzhou Luofu and member of the High-Cloud Quintet. Following the Sedition of Imbibitor Lunae—an unlawful attempt involving the Transmutation Arcanum after the loss of **Baiheng**—Dan Feng was sentenced to hatching rebirth and exile.
 
-## The Reincarnation
+## Exile
 
-After the events of the Xianzhou Luofu, Dan Heng was reborn as a new individual, retaining Dan Feng's memories but bearing the consequences of his predecessor's actions. His existence is tied to the Trailblaze Combs he carries.
+Reborn as a separate individual with fragmented echoes of his past life, Dan Heng was banished from the Luofu and eventually found shelter aboard the Astral Express as its quiet guard and archivist.
 
 ## Abilities
 
-Wields the Cloud-Piercer spear, a weapon that allows him to traverse worlds through the Astral Railway.
+He fights with the spear **Cloud-Piercer**. When crisis struck the Luofu, he was forced to stop concealing his Vidyadhara heritage and draw on the power of **Imbibitor Lunae**.
 
 ## Associated Worlds
 
-- **Xianzhou Luofu**: Where his past life reigned as High Elder
+- **Xianzhou Luofu**: Former home from which he was exiled before returning to aid it.
 
 ## Factions
 
-- **Astral Express**: Current affiliation as Archivist
-- **Xianzhou Luofu**: Origin world
+- **Astral Express**: Guard and Data Bank caretaker.
+- **Vidyadhara**: Long-life lineage tied to his past incarnation.

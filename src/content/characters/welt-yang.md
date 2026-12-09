@@ -7,22 +7,22 @@ path: Nihility
 faction: Astral Express
 world: Earth (Honkai Impact 3rd Universe)
 rarity: 5
-introduction: The former Sovereign of Anti-Entropy who saved Earth countless times from Honkai disaster. Now a seasoned passenger and mentor aboard the Astral Express.
+introduction: Former Sovereign of Anti-Entropy who crossed into this cosmos and now rides with the Astral Express as steady backup.
 canonStatus: confirmed
 spoilerLevel: Moderate
 ---
 
 ## Background
 
-Welt Yang was the Sovereign of Anti-Entropy, a scientific organization dedicated to combating Honkai threats on Earth. Possessing a powerful Void Archives bodyâ€”later revealed to be the Honkai itselfâ€”he operated at the pinnacle of anti-Honkai research and combat.
+Once the Sovereign of **Anti-Entropy** on Earth (*Honkai Impact 3rd*), Welt Yang crossed into the *Star Rail* cosmos alongside **Void Archives** after confronting the Sky People. Stranded in space after they parted ways, he was taken in by Himeko and joined the Astral Express. He fights using a cane housing the gravitational power of the **Star of Eden**.
 
 ## Key Events
 
-- Traveled across dimensional barriers into the Honkai: Star Rail universe via Void Archives
-- Became the mentor figure for the Trailblazer during their early journey
-- Provided guidance on Stellaron-related phenomena
+- Arrived from another universe and became a seasoned mentor figure aboard the Express.
+- Helped stabilize the Trailblazer's dormant Stellaron after their awakening on Herta Space Station.
+- Watches carefully over familiar faces and unfamiliar threats across new worlds.
 
 ## Factions
 
-- **Anti-Entropy** (Former): Previous role as Sovereign
-- **Astral Express**: Current affiliation
+- **Anti-Entropy**: Former Sovereign.
+- **Astral Express**: Crew member.

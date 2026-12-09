@@ -7,23 +7,23 @@ path: Erudition
 faction: Astral Express
 world: Astral Express
 rarity: 5
-introduction: An adventurous scientist who as a child repaired a stranded Astral Express and decided to fix it up to journey into the cosmos.
+introduction: Scientist and Navigator who discovered a stranded Astral Express, rebuilt it, and put the Nameless back on the Star Rail.
 canonStatus: confirmed
 spoilerLevel: None
 ---
 
 ## Background
 
-Himeko is the de facto leader and Navigator of the Astral Express. As a child, she discovered and repaired a damaged Astral Express, inspiring her lifelong dream to restore and expand the Stellar Rail network.
+An adventurous scientist driven by curiosity about the stars, Himeko discovered the wrecked Astral Express and spent years restoring it to working order. As Navigator, she guides the Express's voyages alongside Conductor **Pom-Pom**.
 
 ## Core Philosophy
 
-"Travel far and wide. Let me see the universe with my own eyes."
+Keep moving forward, witness the cosmos firsthand, and trust the crew to chart their own decisions at every stop.
 
-## History
+## Role Aboard the Express
 
-She became deeply attached to the Trailblazer after their awakening, treating them as a crucial part of the Express's mission. Himeko's past and age are shrouded in mystery, with whispers that she may have existed prior to the Great War.
+Himeko serves as the steady anchor of the Nameless, balancing practical diplomacy with genuine warmth for the crew—alongside an infamous fondness for brewing coffee strong enough to knock out everyone else on board.
 
 ## Factions
 
-- **Astral Express**: Founder and Navigator
+- **Astral Express**: Navigator.

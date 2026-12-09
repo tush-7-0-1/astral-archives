@@ -5,7 +5,7 @@ title: Senior Manager in IPC Strategic Investment
 element: Fire
 path: The Hunt
 faction: Interastral Peace Corporation (IPC)
-world: Priovis
+world: Unknown
 rarity: 5
 introduction: A rising star in the IPC Strategic Investment Department accompanied by her warp trotter Numby. Expert in asset management and debt collection.
 canonStatus: confirmed

@@ -7,24 +7,23 @@ path: Erudition
 faction: Xianzhou Luofu
 world: Xianzhou Luofu
 rarity: 5
-introduction: One of the Seven Arbiter-Generals of the Xianzhou Alliance. Outwardly lazy and easygoing, but possesses unmatched tactical genius.
+introduction: Arbiter-General of the Xianzhou Luofu—outwardly unhurried, yet always several moves ahead.
 canonStatus: confirmed
 spoilerLevel: Moderate
 ---
 
 ## Background
 
-Jing Yuan is one of the Seven Arbiter-Generals governing the Xianzhou Alliance. Despite his lazy demeanor, he is a tactical genius who has served the Alliance for centuries. He wields the Thunder God Scepter and commands the Cloud Knights.
+Jing Yuan commands the Luofu's Cloud Knights as one of the Xianzhou Alliance's Arbiter-Generals. Though he prefers preventing crises through foresight rather than spectacle, he wields a glaive in battle and commands the **Lightning-Lord**.
 
 ## Mentor
 
-He was the disciple of Jingliu, the swordmaster who created the Thunder God Scepter. Jingliu's fall from grace and subsequent imprisonment in the Abundance are pivotal events that Jing Yuan still grapples with.
+He trained under **Jingliu**, the former Sword Champion of the Luofu and a fellow member of the High-Cloud Quintet. After she succumbed to mara, Jing Yuan was forced to face her in battle before she vanished—only for her to return and surrender herself to the Luofu centuries later.
 
 ## Role in the Trailblazer's Journey
 
-The Trailblazer encountered Jing Yuan during their stay on Xianzhou Luofu, where they were drawn into conflicts involving the Abundance and the mara phenomenon.
+During the Luofu Stellaron crisis, Jing Yuan enlisted the Astral Express as an unexpected ally from beyond the Alliance, setting up the decisive confrontation against Lord Ravager **Phantylia**.
 
 ## Factions
 
-- **Xianzhou Alliance**: Arbiter-General of the Cloud Knights
-- **Astral Express**: Affiliated through the Trailblazer's missions
+- **Xianzhou Alliance**: Arbiter-General of the Xianzhou Luofu.
