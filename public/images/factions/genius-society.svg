@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="#c8a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer framing ring -->
+  <circle cx="128" cy="128" r="112" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Inner framing ring -->
+  <circle cx="128" cy="128" r="96" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Intersecting polyhedra - outer cube -->
+  <path d="M128 40 L180 72 L180 136 L128 168 L76 136 L76 72 Z" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M76 72 L128 40" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M180 72 L128 40" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M76 136 L128 168" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M180 136 L128 168" stroke-width="2" stroke-opacity="0.4"/>
+  <!-- Inner rotated cube -->
+  <path d="M128 56 L168 96 L168 160 L128 200 L88 160 L88 96 Z" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="6 4"/>
+  <path d="M88 96 L128 56" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="6 4"/>
+  <path d="M168 96 L128 56" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="6 4"/>
+  <path d="M88 160 L128 200" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="6 4"/>
+  <path d="M168 160 L128 200" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="6 4"/>
+  <!-- Caliper/compass star at center -->
+  <circle cx="128" cy="128" r="24" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M128 104 L128 152" stroke-width="1.5" stroke-opacity="0.6"/>
+  <path d="M104 128 L152 128" stroke-width="1.5" stroke-opacity="0.6"/>
+  <path d="M112 112 L144 144" stroke-width="1" stroke-opacity="0.4"/>
+  <path d="M144 112 L112 144" stroke-width="1" stroke-opacity="0.4"/>
+  <!-- Measurement marks -->
+  <path d="M128 80 L128 72" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M128 184 L128 176" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M80 128 L72 128" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M184 128 L176 128" stroke-width="1.5" stroke-opacity="0.5"/>
+</svg>

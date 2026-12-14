@@ -475,7 +475,13 @@ interface RelationshipEntry {
         `;
 
         if (nodeData.image) {
-          html += `<div class="mb-4"><img src="${nodeData.image}" alt="${nodeData.label}" onerror="this.parentElement.remove()" class="w-full h-40 object-cover object-top rounded-sm border border-hairline"></div>`;
+          const isSvg = nodeData.image.endsWith('.svg');
+          const imgClass = isSvg
+            ? 'object-contain p-4 bg-surface'
+            : nodeData.type === 'character'
+              ? 'object-cover object-[50%_20%]'
+              : 'object-cover object-center';
+          html += `<div class="mb-4"><img src="${nodeData.image}" alt="${nodeData.label}" onerror="this.parentElement.remove()" class="w-full h-40 ${imgClass} rounded-sm border border-hairline"></div>`;
         }
 
         if (connectedEdges.length > 0) {

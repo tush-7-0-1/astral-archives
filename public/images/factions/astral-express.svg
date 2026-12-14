@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="#c8a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer framing ring -->
+  <circle cx="128" cy="128" r="112" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Inner framing ring -->
+  <circle cx="128" cy="128" r="96" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Rail track - left rail -->
+  <path d="M56 200 L80 128 L56 56" stroke-width="3" stroke-opacity="0.8"/>
+  <!-- Rail track - right rail -->
+  <path d="M200 200 L176 128 L200 56" stroke-width="3" stroke-opacity="0.8"/>
+  <!-- Rail ties -->
+  <path d="M80 160 L176 160" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M74 136 L182 136" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M68 112 L188 112" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M74 88 L182 88" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M80 64 L176 64" stroke-width="1.5" stroke-opacity="0.5"/>
+  <!-- Star pierced by track -->
+  <polygon points="128,24 138,64 180,68 145,96 152,140 128,118 104,140 111,96 76,68 118,64" fill="#0d0d0f" stroke="#c8a96e" stroke-width="2.5"/>
+  <!-- Compass rose at center -->
+  <circle cx="128" cy="118" r="14" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 104 L128 132" stroke-width="1.5" stroke-opacity="0.6"/>
+  <path d="M114 118 L142 118" stroke-width="1.5" stroke-opacity="0.6"/>
+  <path d="M118 106 L138 130" stroke-width="1" stroke-opacity="0.4"/>
+  <path d="M138 106 L118 130" stroke-width="1" stroke-opacity="0.4"/>
+  <!-- Express motion lines -->
+  <path d="M40 128 L24 128" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M34 122 L18 118" stroke-width="1.5" stroke-opacity="0.3"/>
+  <path d="M34 134 L18 138" stroke-width="1.5" stroke-opacity="0.3"/>
+</svg>

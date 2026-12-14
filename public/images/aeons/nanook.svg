@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="#c8a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer framing ring -->
+  <circle cx="128" cy="128" r="112" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Fractured diamond (outer) -->
+  <path d="M128 24 L232 128 L128 232 L24 128 Z" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Fractured diamond (inner) -->
+  <path d="M128 52 L196 128 L128 204 L60 128 Z" stroke-opacity="0.6" stroke-width="2.5"/>
+  <!-- Radiant scar - central vertical fracture -->
+  <path d="M128 48 L128 208" stroke-width="4" stroke-opacity="0.9"/>
+  <!-- Radiant scar - horizontal fracture -->
+  <path d="M48 128 L208 128" stroke-width="4" stroke-opacity="0.9"/>
+  <!-- Collapsing star core -->
+  <circle cx="128" cy="128" r="16" fill="#0d0d0f" stroke="#c8a96e" stroke-width="3"/>
+  <!-- Inner star fracture lines -->
+  <path d="M112 112 L144 144" stroke-width="2.5" stroke-opacity="0.8"/>
+  <path d="M144 112 L112 144" stroke-width="2.5" stroke-opacity="0.8"/>
+  <!-- Diagonal fracture rays -->
+  <path d="M128 128 L80 80" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M128 128 L176 80" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M128 128 L80 176" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M128 128 L176 176" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Secondary fracture lines on diamond edges -->
+  <path d="M128 24 L128 48" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M128 208 L128 232" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M48 128 L24 128" stroke-width="2" stroke-opacity="0.6"/>
+  <path d="M208 128 L232 128" stroke-width="2" stroke-opacity="0.6"/>
+</svg>

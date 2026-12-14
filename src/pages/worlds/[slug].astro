@@ -1,6 +1,8 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export async function getStaticPaths() {
   const allWorlds = await getCollection('worlds');
@@ -14,6 +16,22 @@ export async function getStaticPaths() {
 const { world } = Astro.props;
 const content = world.data;
 const { Content } = await render(world);
+
+// Check for world background image at build time (jpg, png, webp)
+const worldsDir = path.join(process.cwd(), 'public/images/worlds');
+let hasBackgroundImage = false;
+let backgroundImageExt = '';
+if (fs.existsSync(worldsDir)) {
+  const files = fs.readdirSync(worldsDir);
+  const match = files.find(file => {
+    const parsed = path.parse(file);
+    return parsed.name === world.id && ['.jpg', '.png', '.webp'].includes(parsed.ext.toLowerCase());
+  });
+  if (match) {
+    hasBackgroundImage = true;
+    backgroundImageExt = path.parse(match).ext;
+  }
+}
 
 // Get related characters from this world
 const characters = await getCollection('characters');
@@ -32,36 +50,59 @@ const relatedFactions = factions.filter(f =>
 
 <MainLayout title={content.name}>
   <section class="py-20 px-4 max-w-5xl mx-auto">
-    <nav class="text-sm text-slate-500 mb-8">
-      <a href="/" class="hover:text-gold transition-colors">Home</a>
+    <nav class="text-sm text-muted mb-8">
+      <a href="/" class="hover:text-brass transition-colors">Home</a>
       <span class="mx-2">›</span>
-      <a href="/worlds" class="hover:text-gold transition-colors">Worlds</a>
+      <a href="/worlds" class="hover:text-brass transition-colors">Worlds</a>
       <span class="mx-2">›</span>
-      <span class="text-slate-300">{content.name}</span>
+      <span class="text-muted">{content.name}</span>
     </nav>
 
-    <div class="glass-panel rounded-2xl p-8 md:p-12 shadow-2xl border border-gold/30">
+    <div class="slate-card p-8 md:p-12" style="border-radius: 2px;">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- World Info -->
         <div class="lg:col-span-8">
-          <div class="flex items-center gap-4 mb-6">
-            <h1 class="text-3xl md:text-4xl font-serif font-bold text-white">{content.name}</h1>
-            <span class="text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-amber-950/40 text-gold border border-gold/30">{content.worldType}</span>
+          <div class="h-44 md:h-52 mb-8 portrait-frame overflow-hidden w-full block">
+            {hasBackgroundImage ? (
+              <img
+                src={`/images/worlds/${world.id}${backgroundImageExt}`}
+                alt={content.name}
+                class="w-full h-full object-cover"
+              />
+            ) : (
+              <div class="w-full h-full flex items-center justify-center bg-obsidian border border-hairline relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--color-surface)_0%,transparent_70%)] opacity-30"></div>
+                <div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_49%,var(--color-hairline)_50%,transparent_51%),linear-gradient(var(--color-hairline)_1px,transparent_1px)] bg-[size:24px_24px] opacity-10"></div>
+                <div class="relative z-10 flex flex-col items-center gap-2 px-4">
+                  <span class="text-xs font-mono text-brass/60 tracking-widest">{world.id.toUpperCase()}</span>
+                  <span class="text-[10px] text-muted/60 uppercase tracking-wider">{content.worldType}</span>
+                </div>
+              </div>
+            )}
           </div>
 
-          <div class="flex items-center gap-4 mb-6 text-xs">
-            <span class="text-slate-400 bg-slate-800/60 px-3 py-1 rounded-full font-semibold text-gold">{content.title || 'World'}</span>
-            <span class="text-slate-400">Faction: {content.faction}</span>
-            <span class="text-slate-400">Spoiler: {content.spoilerLevel === 'None' ? 'None' : content.spoilerLevel === 'Moderate' ? 'Moderate' : 'High'}</span>
+          <div class="flex items-center gap-4 mb-6 flex-wrap">
+            <h1 class="text-3xl md:text-4xl font-editorial font-bold text-ink shrink-0">{content.name}</h1>
+            {content.worldType && content.worldType.trim() && (
+              <span class="text-xs uppercase tracking-wider px-3 py-1 border border-brass/30 text-brass bg-surface/50 shrink-0" style="border-radius: 2px;">{content.worldType}</span>
+            )}
+          </div>
+
+          <div class="flex items-center gap-4 mb-6 text-xs flex-wrap">
+            {content.title && content.title.trim() && (
+              <span class="text-muted bg-surface/50 px-3 py-1 font-semibold text-brass border border-hairline shrink-0" style="border-radius: 2px;">{content.title}</span>
+            )}
+            <span class="text-muted shrink-0">Faction: {content.faction}</span>
+            <span class="text-muted shrink-0">Spoiler: {content.spoilerLevel === 'None' ? 'None' : content.spoilerLevel === 'Moderate' ? 'Moderate' : 'High'}</span>
           </div>
 
           <div class="mb-8">
-            <h2 class="text-2xl font-serif font-bold text-white mb-4">Overview</h2>
-            <p class="text-slate-300 leading-relaxed prose prose-invert">{content.overview}</p>
+            <h2 class="text-2xl font-editorial font-bold text-ink mb-4">Overview</h2>
+            <p class="text-muted leading-relaxed">{content.overview}</p>
           </div>
 
           <div class="mb-8">
-            <h2 class="text-2xl font-serif font-bold text-white mb-4">Description</h2>
+            <h2 class="text-2xl font-editorial font-bold text-ink mb-4">Description</h2>
             <div class="[&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1">
               <Content />
             </div>
@@ -70,12 +111,12 @@ const relatedFactions = factions.filter(f =>
           <!-- Related Characters -->
           {relatedCharacters.length > 0 && (
           <div class="mb-8">
-            <h2 class="text-2xl font-serif font-bold text-white mb-4">Inhabitants</h2>
+            <h2 class="text-2xl font-editorial font-bold text-ink mb-4">Inhabitants</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {relatedCharacters.map((relChar: CollectionEntry<'characters'>) => (
-                <a href={`/characters/${relChar.id}`} class="glass-panel p-4 rounded-lg hover:border-gold/50 transition-all">
-                  <h3 class="font-serif font-bold text-white text-base">{relChar.data.name}</h3>
-                  <p class="text-xs text-slate-400 mt-1 line-clamp-2">
+                <a href={`/characters/${relChar.id}`} class="slate-card p-4 hover:border-brass/50 transition-all" style="border-radius: 2px;">
+                  <h3 class="font-editorial font-bold text-ink text-base">{relChar.data.name}</h3>
+                  <p class="text-xs text-muted mt-1 line-clamp-2">
                     {relChar.data.introduction}
                   </p>
                 </a>

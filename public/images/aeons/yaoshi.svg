@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="#c8a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer framing ring -->
+  <circle cx="128" cy="128" r="112" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Lotus petals - outer ring (8 petals) -->
+  <path d="M128 128 C110 60 90 40 128 20" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 128 C146 60 166 40 128 20" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 128 C60 110 40 90 20 128" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 128 C60 146 40 166 20 128" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 128 C110 196 90 216 128 236" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 128 C146 196 166 216 128 236" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 128 C196 110 216 90 236 128" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 128 C196 146 216 166 236 128" stroke-width="2" stroke-opacity="0.7"/>
+  <!-- Lotus petals - inner ring (8 petals, rotated 45 deg) -->
+  <path d="M128 128 C102 70 86 54 128 40" stroke-width="2.5" stroke-opacity="0.9"/>
+  <path d="M128 128 C154 70 170 54 128 40" stroke-width="2.5" stroke-opacity="0.9"/>
+  <path d="M128 128 C70 102 54 86 40 128" stroke-width="2.5" stroke-opacity="0.9"/>
+  <path d="M128 128 C70 154 54 170 40 128" stroke-width="2.5" stroke-opacity="0.9"/>
+  <path d="M128 128 C102 186 86 202 128 216" stroke-width="2.5" stroke-opacity="0.9"/>
+  <path d="M128 128 C154 186 170 202 128 216" stroke-width="2.5" stroke-opacity="0.9"/>
+  <path d="M128 128 C186 102 202 86 216 128" stroke-width="2.5" stroke-opacity="0.9"/>
+  <path d="M128 128 C186 154 202 170 216 128" stroke-width="2.5" stroke-opacity="0.9"/>
+  <!-- Branching golden canopy - central stem -->
+  <path d="M128 128 L128 200" stroke-width="3" stroke-opacity="0.9"/>
+  <!-- Canopy branches -->
+  <path d="M128 170 L90 150" stroke-width="2.5" stroke-opacity="0.8"/>
+  <path d="M128 170 L166 150" stroke-width="2.5" stroke-opacity="0.8"/>
+  <path d="M128 145 L95 130" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 145 L161 130" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M128 120 L100 110" stroke-width="1.5" stroke-opacity="0.6"/>
+  <path d="M128 120 L156 110" stroke-width="1.5" stroke-opacity="0.6"/>
+  <!-- Lotus center -->
+  <circle cx="128" cy="128" r="18" fill="#0d0d0f" stroke="#c8a96e" stroke-width="2.5"/>
+  <!-- Center stamen -->
+  <circle cx="128" cy="128" r="6" fill="#c8a96e"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="#c8a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer framing ring -->
+  <circle cx="128" cy="128" r="112" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Astrolabe outer ring -->
+  <circle cx="128" cy="128" r="96" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Astrolabe middle ring -->
+  <circle cx="128" cy="128" r="72" stroke-opacity="0.5" stroke-width="1.5"/>
+  <!-- Astrolabe inner ring -->
+  <circle cx="128" cy="128" r="48" stroke-opacity="0.6" stroke-width="1.5"/>
+  <!-- Orbital crosshairs -->
+  <path d="M128 32 L128 224" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M32 128 L224 128" stroke-width="1.5" stroke-opacity="0.5"/>
+  <!-- Diagonal orbital lines -->
+  <path d="M48 48 L208 208" stroke-width="1" stroke-opacity="0.3"/>
+  <path d="M208 48 L48 208" stroke-width="1" stroke-opacity="0.3"/>
+  <!-- Neural eye - outer iris -->
+  <circle cx="128" cy="128" r="32" stroke-width="2.5" stroke-opacity="0.9"/>
+  <!-- Neural eye - pupil -->
+  <circle cx="128" cy="128" r="14" fill="#c8a96e" stroke="#0d0d0f" stroke-width="1"/>
+  <!-- Neural eye - inner spark -->
+  <circle cx="128" cy="128" r="4" fill="#0d0d0f"/>
+  <!-- Orbital nodes on inner ring -->
+  <circle cx="128" cy="80" r="5" fill="#c8a96e"/>
+  <circle cx="176" cy="128" r="5" fill="#c8a96e"/>
+  <circle cx="128" cy="176" r="5" fill="#c8a96e"/>
+  <circle cx="80" cy="128" r="5" fill="#c8a96e"/>
+  <!-- Orbital nodes on middle ring (45 deg) -->
+  <circle cx="92" cy="92" r="3.5" fill="#c8a96e" stroke="#0d0d0f" stroke-width="0.5"/>
+  <circle cx="164" cy="92" r="3.5" fill="#c8a96e" stroke="#0d0d0f" stroke-width="0.5"/>
+  <circle cx="164" cy="164" r="3.5" fill="#c8a96e" stroke="#0d0d0f" stroke-width="0.5"/>
+  <circle cx="92" cy="164" r="3.5" fill="#c8a96e" stroke="#0d0d0f" stroke-width="0.5"/>
+  <!-- Concentric neural pathways -->
+  <path d="M128 96 C110 110 110 146 128 160" stroke-width="1.5" stroke-opacity="0.4"/>
+  <path d="M128 96 C146 110 146 146 128 160" stroke-width="1.5" stroke-opacity="0.4"/>
+</svg>
