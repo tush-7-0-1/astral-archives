@@ -26,11 +26,11 @@ nodes:
   - id: "jing-yuan"
     label: "Jing Yuan"
     type: "character"
-    image: "/characters/jing-yuan.svg"
+    image: "/images/characters/jing-yuan.png"
   - id: "trailblazer-stelle"
     label: "Trailblazer (Stelle)"
     type: "character"
-    image: "/characters/trailblazer-stelle.svg"
+    image: "/images/characters/trailblazer-stelle.png"
 edges:
   - source: "lan"
     target: "yaoshi"

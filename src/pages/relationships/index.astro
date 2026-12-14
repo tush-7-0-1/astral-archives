@@ -475,7 +475,7 @@ interface RelationshipEntry {
         `;
 
         if (nodeData.image) {
-          html += `<div class="mb-4"><img src="${nodeData.image}" alt="${nodeData.label}" onerror="this.parentElement.remove()" class="w-full h-40 object-cover rounded-sm border border-hairline"></div>`;
+          html += `<div class="mb-4"><img src="${nodeData.image}" alt="${nodeData.label}" onerror="this.parentElement.remove()" class="w-full h-40 object-cover object-top rounded-sm border border-hairline"></div>`;
         }
 
         if (connectedEdges.length > 0) {
